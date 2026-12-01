@@ -1,0 +1,391 @@
+<title>VINTA Brand Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: một cột rộng 1080px, mỗi phần là một "tấm bảng" mẫu đặt trên nền sáng; ô mẫu logo giữ màu cố định ở cả hai chế độ */
+:root{
+  --blue:#1D3FD8; --ink:#0B1433; --sun:#FFC72C; --paper:#F5F7FD; --white:#FFFFFF; --muted-c:#5C6687;
+  --bg:#F5F7FD; --fg:#0B1433; --muted:#5C6687; --card:#FFFFFF; --line:#DDE2F2; --accent:#1D3FD8; --chip:#E8ECFB;
+  --display:"Be Vietnam Pro","Segoe UI",Arial,sans-serif; --body:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1028;--fg:#EEF1FB;--muted:#A3ADCC;--card:#121A3A;--line:#26305A;--accent:#7B95FF;--chip:#1B2550;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1028;--fg:#EEF1FB;--muted:#A3ADCC;--card:#121A3A;--line:#26305A;--accent:#7B95FF;--chip:#1B2550;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+svg{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch}
+section{display:grid;gap:24px;padding-block:56px 0}
+.head{display:grid;gap:8px}
+/* hero */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 0px);background:var(--blue);color:#fff}
+.hero .wrap{padding-block:56px 48px;display:grid;gap:28px}
+.hero .mark{width:min(520px,100%)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14px;color:#DCE3FF}
+.hero .meta b{color:#fff;font-weight:700}
+.hero .say{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,48px);line-height:1.1;text-transform:uppercase;max-width:22ch}
+.hero .say span{color:var(--sun)}
+/* concepts */
+.concepts{display:grid;gap:20px}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr}
+.concept.pick{border:2px solid var(--accent)}
+.tiles{display:grid;grid-template-rows:1fr auto}
+.tile{display:grid;place-items:center;padding:40px 28px;min-height:180px}
+.tile>svg{width:min(340px,100%)}.tiles .row .tile>svg{width:min(200px,100%)}.tile.light{background:#F5F7FD}.tile.blue{background:#1D3FD8}.tile.ink{background:#0B1433}
+.tiles .row{display:grid;grid-template-columns:1fr 1fr}
+.tiles .row .tile{min-height:110px;padding:24px}
+.concept .txt{padding:28px;display:grid;gap:14px;align-content:start;min-width:0}
+.tag{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--chip);color:var(--accent);padding:4px 10px;border-radius:999px}
+.pick .tag{background:var(--accent);color:var(--bg)}
+.concept ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.concept dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.concept dt{font-weight:700}.concept dd{margin:0;color:var(--muted)}
+/* palette */
+.palette{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:16px}
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:grid;grid-template-rows:auto 1fr}
+.sw .chipc{min-height:150px;padding:18px;display:flex;align-items:flex-end;font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase}
+.sw .info{padding:14px 18px;display:grid;gap:4px;font-size:14px}
+.sw .hex{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.sw .info span{color:var(--muted)}
+.palette .small{grid-column:span 1}
+.palette2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.palette2 .sw .chipc{min-height:90px;font-size:16px}
+.ratio{display:flex;height:28px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.ratio div{display:grid;place-items:center;font-size:12px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tablebox{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.ok{color:#0E7A43}.no{color:#B4232C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#5FD69A}:root:not([data-theme="light"]) .no{color:#FF8A8F}}
+:root[data-theme="dark"] .ok{color:#5FD69A}:root[data-theme="dark"] .no{color:#FF8A8F}
+/* type */
+.type{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px;align-content:start;min-width:0}
+.specimen{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.05;text-transform:uppercase}
+.scale{display:grid;gap:10px}
+.scale div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.scale code{font-size:12px;color:var(--muted)}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.space{position:relative;background:#F5F7FD;border-radius:14px;padding:44px;display:grid;place-items:center}
+.space .box{position:relative;outline:2px dashed #1D3FD8;outline-offset:22px;width:min(300px,100%)}
+.space .x{position:absolute;top:-22px;left:-22px;width:22px;height:22px;background:#FFC72C;opacity:.9}
+.donts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dont{display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.dont .t{background:#F5F7FD;border-radius:12px;height:90px;display:grid;place-items:center;overflow:hidden;position:relative;padding:12px}
+.dont .t::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#B4232C calc(50% - 1.5px),#B4232C calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.dont .t svg{width:150px}
+.d-stretch svg{transform:scaleX(1.5) scaleY(.7)}
+.d-rot svg{transform:rotate(-12deg)}
+.d-grad{background:linear-gradient(135deg,#7A3CF0,#1D3FD8)!important}
+.d-shadow svg{filter:drop-shadow(4px 6px 3px rgba(0,0,0,.55))}
+.d-busy{background:repeating-linear-gradient(45deg,#FFC72C 0 10px,#1D3FD8 10px 20px)!important}
+.d-recolor svg path{fill:#E03A3A}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
+/* voice */
+.slogans{display:grid;gap:12px}
+.slogan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.slogan.main{background:#1D3FD8;border-color:#1D3FD8;color:#fff}
+.slogan q{quotes:none;font-family:var(--display);font-weight:900;font-size:clamp(20px,3vw,28px);text-transform:uppercase;line-height:1.15}
+.slogan.main q span{color:#FFC72C}
+.slogan small{color:var(--muted);font-size:13px;grid-column:1/-1}
+.slogan.main small{color:#DCE3FF}
+.traits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trait{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px;align-content:start}
+.trait b{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:16px}
+.trait p{font-size:14px;color:var(--muted)}
+/* apply */
+.apply{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.mock{background:#F5F7FD;border-radius:18px;overflow:hidden;border:1px solid var(--line);color:#0B1433}
+.mock .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:#fff;border-bottom:1px solid #DDE2F2;flex-wrap:wrap}
+.mock .nav svg{width:110px}
+.mock .links{display:flex;gap:16px;font-size:13px;font-weight:500;color:#5C6687;flex-wrap:wrap}
+.mock .body{padding:28px 22px;display:grid;gap:14px}
+.mock .h{font-family:var(--display);font-weight:900;font-size:clamp(22px,3.4vw,32px);line-height:1.1;text-transform:uppercase;max-width:16ch}
+.mock .h span{color:#1D3FD8}
+.mock p{color:#5C6687;font-size:14px;max-width:46ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;border:2px solid #1D3FD8}
+.btn.p{background:#1D3FD8;color:#fff}.btn.s{background:#fff;color:#1D3FD8}
+.order{background:#fff;border:1px solid #DDE2F2;border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-size:13px;color:#5C6687;max-width:320px}
+.order b{font-variant-numeric:tabular-nums;color:#0B1433;font-size:15px;letter-spacing:.04em}
+.pill{justify-self:start;background:#FFC72C;color:#0B1433;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px}
+.appicon{display:grid;gap:16px;align-content:start}
+.icons{display:flex;gap:18px;align-items:end;flex-wrap:wrap}
+.icons figure{margin:0;display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--muted)}
+.next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;display:grid;gap:10px}
+footer{color:var(--muted);font-size:13px;padding-top:40px}
+@media (max-width:820px){
+  .concept,.type,.apply,.rules{grid-template-columns:1fr}
+  .palette{grid-template-columns:1fr 1fr}.palette .sw:first-child{grid-column:1/-1}
+  .traits{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .palette2,.donts{grid-template-columns:1fr 1fr}.traits{grid-template-columns:1fr}
+  .tiles .row{grid-template-columns:1fr}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#FFC72C">Đề xuất bộ nhận diện thương hiệu · Bản 01 · 12/2026</div>
+    <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>
+    <p class="say">Việc lặp lại, <span>để VINTA lo.</span></p>
+    <div class="meta">
+      <div><b>VINTA</b> = <b>VI</b>ệt <b>N</b>am <b>T</b>ự động hó<b>A</b></div>
+      <div>Website tạm: <b>VINTA.STORE</b></div>
+      <div>Đề xuất chọn: <b>Phương án 1</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="logo">
+  <div class="head">
+    <div class="eyebrow">01 · Logo</div>
+    <h2>Ba phương án logo</h2>
+    <p class="lede">Cả ba dùng chung một bộ chữ in hoa nét dày được vẽ riêng cho VINTA (không phụ thuộc font cài trên máy), một màu xanh chủ đạo và một điểm vàng nhỏ làm dấu nhận biết. Khác nhau ở chỗ đặt điểm vàng và cách dùng biểu tượng.</p>
+  </div>
+  <div class="concepts">
+
+    <article class="concept pick">
+      <div class="tiles">
+        <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>
+        <div class="row"><div class="tile blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div><div class="tile ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div></div>
+      </div>
+      <div class="txt">
+        <span class="tag">Phương án 1 · Đề xuất chọn</span>
+        <h3>Chữ thuần, chấm "i" là tia sáng</h3>
+        <p>Chữ VINTA in hoa, riêng chữ I có chấm vuông màu vàng. Chấm vuông gợi một điểm dữ liệu, một nút bấm, hay "ý tưởng vừa bật lên". Gọn như cách Katinat hay Vingroup chỉ dùng chữ.</p>
+        <ul>
+          <li>Dễ nhớ, dễ đọc ở cỡ nhỏ, in một màu vẫn nhận ra.</li>
+          <li>Chấm vàng tách ra dùng được làm favicon, ảnh đại diện Zalo/Facebook.</li>
+          <li>Rẻ và dễ triển khai nhất cho web, hóa đơn, email.</li>
+        </ul>
+        <dl><dt>File</dt><dd>vinta-concept1-wordmark.svg, -reverse, -mono, vinta-favicon.svg</dd></dl>
+      </div>
+    </article>
+
+    <article class="concept">
+      <div class="tiles">
+        <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 120" role="img" aria-label="VINTA"><title>VINTA</title><rect width="120" height="120" rx="28" fill="#1D3FD8"/><path fill="#FFFFFF" d="M26 52H48L58 76L84 24H106L68 98H48Z"/><rect x="26" y="26" width="18" height="18" rx="3" fill="#FFC72C"/><g transform="translate(150 22) scale(0.76)"><path fill="#0B1433" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 0H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/></g></svg></div>
+        <div class="row"><div class="tile blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 120" role="img" aria-label="VINTA"><title>VINTA</title><rect width="120" height="120" rx="28" fill="#FFFFFF"/><path fill="#1D3FD8" d="M26 52H48L58 76L84 24H106L68 98H48Z"/><rect x="26" y="26" width="18" height="18" rx="3" fill="#FFC72C"/><g transform="translate(150 22) scale(0.76)"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 0H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/></g></svg></div><div class="tile light"><div style="width:90px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="VINTA"><title>VINTA</title><rect width="120" height="120" rx="28" fill="#1D3FD8"/><path fill="#FFFFFF" d="M26 52H48L58 76L84 24H106L68 98H48Z"/><rect x="26" y="26" width="18" height="18" rx="3" fill="#FFC72C"/></svg></div></div></div>
+      </div>
+      <div class="txt">
+        <span class="tag">Phương án 2</span>
+        <h3>Biểu tượng chữ V hình dấu tích</h3>
+        <p>Chữ V được vẽ như dấu tích "xong việc", đặt trong ô vuông bo góc kiểu biểu tượng ứng dụng, kèm chữ VINTA bên cạnh.</p>
+        <ul>
+          <li>Có biểu tượng riêng, hợp khi sau này làm app hoặc tài khoản mạng xã hội.</li>
+          <li>Thông điệp "giao việc, xong việc" rõ.</li>
+          <li>Dấu tích là hình khá phổ biến, khó tạo khác biệt và khó đăng ký bảo hộ hơn.</li>
+        </ul>
+        <dl><dt>File</dt><dd>vinta-concept2-lockup.svg, -lockup-reverse, -icon</dd></dl>
+      </div>
+    </article>
+
+    <article class="concept">
+      <div class="tiles">
+        <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" role="img" aria-label="VINTA"><title>VINTA</title><rect width="520" height="180" rx="36" fill="#1D3FD8"/><g transform="translate(50 40)"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 0H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L374 34L353 100H328Z"/><path fill="#FFC72C" d="M365.1 62H382.9L388.6 80H359.4Z"/></g></svg></div>
+        <div class="row"><div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 0H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L374 34L353 100H328Z"/><path fill="#FFC72C" d="M365.1 62H382.9L388.6 80H359.4Z"/></svg></div><div class="tile ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 0H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L374 34L353 100H328Z"/><path fill="#FFC72C" d="M365.1 62H382.9L388.6 80H359.4Z"/></svg></div></div>
+      </div>
+      <div class="txt">
+        <span class="tag">Phương án 3</span>
+        <h3>Tem xanh, gạch ngang chữ A màu vàng</h3>
+        <p>Chữ VINTA trắng trên tem xanh bo góc, gạch ngang của chữ A tô vàng. Chữ A cũng là chữ cái cuối của "Tự động hóA" và gợi mũi tên đi lên, ý "bứt phá hiệu suất".</p>
+        <ul>
+          <li>Mạnh, nổi trên ảnh và trên ấn phẩm in, giống một con dấu.</li>
+          <li>Tem chiếm nhiều diện tích, kém linh hoạt ở thanh menu hẹp.</li>
+        </ul>
+        <dl><dt>File</dt><dd>vinta-concept3-badge.svg, -wordmark</dd></dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="color">
+  <div class="head">
+    <div class="eyebrow">02 · Màu sắc</div>
+    <h2>Một màu chủ đạo, một màu điểm</h2>
+    <p class="lede">Brief cũ có xanh lam và tím. Bộ này giữ một màu xanh đậm duy nhất để nhận diện mạnh như hướng đã chốt, bỏ tím và bỏ hiệu ứng chuyển màu. Vàng chỉ dùng ít, như chấm nhấn.</p>
+  </div>
+  <div class="palette">
+    <div class="sw"><div class="chipc" style="background:#1D3FD8;color:#fff">Xanh VINTA</div><div class="info"><span class="hex">#1D3FD8</span><span>RGB 29 63 216 · Màu chính: logo, nút bấm, tiêu đề nhấn, liên kết</span></div></div>
+    <div class="sw"><div class="chipc" style="background:#0B1433;color:#fff">Mực</div><div class="info"><span class="hex">#0B1433</span><span>Chữ chính, nền tối</span></div></div>
+    <div class="sw"><div class="chipc" style="background:#FFC72C;color:#0B1433">Nắng</div><div class="info"><span class="hex">#FFC72C</span><span>Điểm nhấn nhỏ, nhãn trạng thái</span></div></div>
+  </div>
+  <div class="palette2">
+    <div class="sw"><div class="chipc" style="background:#F5F7FD;color:#0B1433">Nền</div><div class="info"><span class="hex">#F5F7FD</span><span>Nền trang</span></div></div>
+    <div class="sw"><div class="chipc" style="background:#FFFFFF;color:#0B1433">Trắng</div><div class="info"><span class="hex">#FFFFFF</span><span>Thẻ, khung nội dung</span></div></div>
+    <div class="sw"><div class="chipc" style="background:#5C6687;color:#fff">Xám chữ</div><div class="info"><span class="hex">#5C6687</span><span>Chữ phụ, chú thích</span></div></div>
+  </div>
+  <div class="card" style="gap:10px">
+    <h3>Tỉ lệ dùng màu trên một trang</h3>
+    <div class="ratio" role="img" aria-label="Nền 65%, trắng 15%, xanh 12%, mực 6%, vàng 2%">
+      <div style="flex:65;background:#F5F7FD;color:#0B1433">Nền 65%</div>
+      <div style="flex:15;background:#fff;color:#0B1433">15%</div>
+      <div style="flex:12;background:#1D3FD8;color:#fff">12%</div>
+      <div style="flex:6;background:#0B1433;color:#fff"></div>
+      <div style="flex:2;background:#FFC72C"></div>
+    </div>
+    <p class="lede" style="font-size:14px">Nền sáng chiếm phần lớn, xanh dùng cho chỗ cần bấm hoặc cần nhớ, vàng không quá vài điểm trên một màn hình.</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Cặp màu</th><th>Tỉ lệ tương phản</th><th>Dùng cho chữ thường</th></tr></thead>
+      <tbody>
+        <tr><td>Xanh VINTA trên Trắng</td><td class="num">7.62 : 1</td><td class="ok">Được (đạt AAA)</td></tr>
+        <tr><td>Mực trên Nền</td><td class="num">16.87 : 1</td><td class="ok">Được (đạt AAA)</td></tr>
+        <tr><td>Xám chữ trên Nền</td><td class="num">5.29 : 1</td><td class="ok">Được (đạt AA)</td></tr>
+        <tr><td>Nắng trên Xanh VINTA</td><td class="num">4.89 : 1</td><td class="ok">Được với chữ đậm, cỡ lớn</td></tr>
+        <tr><td>Nắng trên Mực</td><td class="num">11.58 : 1</td><td class="ok">Được</td></tr>
+        <tr><td>Nắng trên Trắng</td><td class="num">1.56 : 1</td><td class="no">Không dùng làm chữ</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="type">
+  <div class="head">
+    <div class="eyebrow">03 · Chữ</div>
+    <h2>Be Vietnam Pro cho mọi thứ</h2>
+    <p class="lede">Một họ chữ duy nhất, miễn phí trên Google Fonts, được thiết kế cho tiếng Việt nên dấu chồng (ỗ, ự, ẫ) đặt đúng chỗ và không bị cắt. Dùng nét Black 900 in hoa cho tiêu đề, Regular 400 và Medium 500 cho chữ thường. Font dự phòng: Inter, rồi font hệ thống.</p>
+  </div>
+  <div class="type">
+    <div class="card">
+      <div class="specimen">Tự động hóa cho hộ kinh doanh</div>
+      <p>Chatbot trả lời khách 24/7, tự lưu đơn về Google Sheets, nhắc lịch hẹn qua Zalo. Bạn chọn gói, xem giá cơ bản, đặt cọc, VINTA làm phần còn lại.</p>
+      <p style="color:var(--muted);font-size:14px">Ắ Ằ Ẳ Ẵ Ặ Ấ Ầ Ẩ Ẫ Ậ Ế Ề Ể Ễ Ệ Ố Ồ Ổ Ỗ Ộ Ớ Ờ Ở Ỡ Ợ Ứ Ừ Ử Ữ Ự Đ · 0123456789</p>
+    </div>
+    <div class="card scale">
+      <h3>Cỡ chữ cho website</h3>
+      <div><code>H1 48</code><span style="font-weight:900;font-size:30px;text-transform:uppercase;line-height:1.1">Tiêu đề</span></div>
+      <div><code>H2 32</code><span style="font-weight:900;font-size:24px;text-transform:uppercase">Mục lớn</span></div>
+      <div><code>H3 20</code><span style="font-weight:700;font-size:20px">Tiêu đề thẻ</span></div>
+      <div><code>Body 16</code><span>Nội dung đọc, cao dòng 1.6</span></div>
+      <div><code>Small 13</code><span style="font-size:13px;color:var(--muted)">Chú thích, nhãn</span></div>
+      <p style="font-size:13px;color:var(--muted)">Nhãn in hoa nhỏ giãn chữ 0.08 đến 0.14em. Số tiền, mã đơn dùng số đều nhau (tabular).</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="head">
+    <div class="eyebrow">04 · Quy tắc dùng logo</div>
+    <h2>Giữ logo luôn sạch và rõ</h2>
+  </div>
+  <div class="rules">
+    <div class="card">
+      <h3>Khoảng trống và cỡ nhỏ nhất</h3>
+      <div class="space"><div class="box"><div class="x" aria-hidden="true"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div></div>
+      <ul class="plain">
+        <li>Khoảng trống quanh logo tối thiểu bằng cạnh chấm vàng (x), tức khoảng 1/4 chiều cao chữ.</li>
+        <li>Logo chữ rộng tối thiểu 80 px trên màn hình, 20 mm khi in.</li>
+        <li>Nhỏ hơn 32 px (favicon, ảnh đại diện) thì dùng biểu tượng ô vuông, không dùng cả chữ.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phiên bản theo nền</h3>
+      <ul class="plain">
+        <li><b>Nền sáng:</b> chữ Xanh VINTA, chấm vàng.</li>
+        <li><b>Nền xanh hoặc nền tối:</b> chữ trắng, chấm vàng.</li>
+        <li><b>In một màu</b> (con dấu, hóa đơn in nhiệt): toàn bộ màu Mực hoặc đen, chấm cùng màu chữ.</li>
+        <li><b>Trên ảnh:</b> chỉ đặt ở vùng ảnh phẳng, hoặc dùng bản trắng trên một lớp phủ tối.</li>
+      </ul>
+      <div class="tile light" style="border-radius:12px;min-height:90px;padding:20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#0B1433" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#0B1433"/></svg></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Không được làm</h3>
+    <div class="donts">
+      <div class="dont"><div class="t d-stretch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Kéo giãn, bóp méo</div>
+      <div class="dont"><div class="t d-grad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Thêm nền chuyển màu</div>
+      <div class="dont"><div class="t d-recolor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Đổi sang màu khác</div>
+      <div class="dont"><div class="t d-rot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Xoay nghiêng</div>
+      <div class="dont"><div class="t d-shadow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Đổ bóng, viền, hiệu ứng</div>
+      <div class="dont"><div class="t d-busy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div>Đặt trên nền rối</div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">Cũng không gõ lại chữ VINTA bằng font khác để thay logo. Luôn dùng file SVG gốc.</p>
+  </div>
+</section>
+
+<section id="voice">
+  <div class="head">
+    <div class="eyebrow">05 · Slogan và giọng văn</div>
+    <h2>Nói như người quen rành máy</h2>
+    <p class="lede">Khách của VINTA là chủ shop, hộ kinh doanh, sinh viên, người không rành kỹ thuật. Giọng văn thân thiện kiểu Katinat nhưng nói rõ việc, rõ giá.</p>
+  </div>
+  <div class="slogans">
+    <div class="slogan main"><q>Việc lặp lại, <span>để VINTA lo.</span></q><small>Đề xuất chính. Tiếng Anh: Leave the busywork to VINTA.</small></div>
+    <div class="slogan"><q>Tự động hóa, dễ như nhắn tin.</q><small>Phương án phụ, hợp với chatbot Zalo/Facebook. Tiếng Anh: Automation, as easy as texting.</small></div>
+    <div class="slogan"><q>Đơn giản hóa công nghệ, bứt phá hiệu suất.</q><small>Slogan trong brief gốc, giữ cho hồ sơ, bài thuyết trình trang trọng.</small></div>
+  </div>
+  <div class="traits">
+    <div class="trait"><b>Thân thiện</b><p>Xưng "VINTA", gọi khách là "bạn". Câu ngắn, có thể vui nhẹ, không suồng sã.</p></div>
+    <div class="trait"><b>Rõ ràng</b><p>Nói việc khách được nhận, không nói tên công nghệ. "Tự lưu đơn vào Google Sheets", không nói "tích hợp API n8n".</p></div>
+    <div class="trait"><b>Thật thà</b><p>Ghi rõ "giá cơ bản, báo giá cuối sau khi khảo sát" và "đặt cọc". Không hứa con số chưa đo được.</p></div>
+    <div class="trait"><b>Đồng hành</b><p>Luôn chỉ bước tiếp theo: tra mã đơn, nhắn Zalo, đặt lịch gọi.</p></div>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Nên viết</th><th>Tránh viết</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">Bạn bận bán hàng, để chatbot trả lời khách giúp.</td><td class="no">Giải pháp AI Chatbot đa kênh tích hợp LLM tiên tiến.</td></tr>
+        <tr><td class="ok">Giá cơ bản từ ... Báo giá cuối sau khi VINTA hiểu rõ việc của bạn.</td><td class="no">Giá rẻ nhất thị trường, cam kết 100%.</td></tr>
+        <tr><td class="ok">Đã nhận cọc. Mã đơn của bạn là ... , dùng mã này để tra tiến độ.</td><td class="no">Giao dịch thành công. Vui lòng chờ xử lý.</td></tr>
+        <tr><td class="ok">Có lỗi khi thanh toán. Bạn thử lại, hoặc nhắn VINTA qua Zalo.</td><td class="no">Error 500. Đã xảy ra lỗi.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="head">
+    <div class="eyebrow">06 · Áp dụng thử</div>
+    <h2>Trên website và biểu tượng</h2>
+  </div>
+  <div class="apply">
+    <div class="mock">
+      <div class="nav"><div style="width:110px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="VINTA"><title>VINTA</title><path fill="#1D3FD8" fill-rule="evenodd" d="M0 0H24L46 70L68 0H92L58 100H34Z M104 34H128V100H104Z M140 100V0H164L200 60V0H224V100H200L164 40V100Z M236 0H316V22H287V100H265V22H236Z M362 0H386L420 100H395L388 79H360L353 100H328ZM366 57H382L374 31Z"/><rect x="104" y="0" width="24" height="24" fill="#FFC72C"/></svg></div><div class="links"><span>Dịch vụ</span><span>Bảng giá</span><span>Blog</span><span>Tra đơn</span></div></div>
+      <div class="body">
+        <div class="h">Việc lặp lại, <span>để VINTA lo.</span></div>
+        <p>Chatbot, tự động hóa đơn hàng, web quản lý cho shop và hộ kinh doanh. Chọn gói, xem giá cơ bản, đặt cọc qua PayOS.</p>
+        <div class="btns"><span class="btn p">Chọn gói dịch vụ</span><span class="btn s">Tra cứu đơn</span></div>
+        <div class="order"><span class="pill">Đã nhận cọc</span><span>Mã đơn</span><b>VT-000123</b><span>Hình minh họa cách hiển thị, không phải định dạng mã chính thức.</span></div>
+      </div>
+    </div>
+    <div class="card appicon">
+      <h3>Biểu tượng nhỏ</h3>
+      <div class="icons">
+        <figure><div style="width:96px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VINTA"><title>VINTA</title><rect width="64" height="64" rx="14" fill="#1D3FD8"/><rect x="24" y="12" width="16" height="12" fill="#FFC72C"/><rect x="24" y="28" width="16" height="24" fill="#FFFFFF"/></svg></div>96 px</figure>
+        <figure><div style="width:48px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VINTA"><title>VINTA</title><rect width="64" height="64" rx="14" fill="#1D3FD8"/><rect x="24" y="12" width="16" height="12" fill="#FFC72C"/><rect x="24" y="28" width="16" height="24" fill="#FFFFFF"/></svg></div>48 px</figure>
+        <figure><div style="width:24px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VINTA"><title>VINTA</title><rect width="64" height="64" rx="14" fill="#1D3FD8"/><rect x="24" y="12" width="16" height="12" fill="#FFC72C"/><rect x="24" y="28" width="16" height="24" fill="#FFFFFF"/></svg></div>24 px</figure>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Lấy chữ I có chấm vàng của phương án 1 đặt trong ô xanh bo góc. Dùng cho favicon, ảnh đại diện Zalo OA, Fanpage.</p>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="next">
+    <h3>Cần anh chốt</h3>
+    <ul class="plain">
+      <li>Chọn 1 trong 3 phương án logo (đề xuất: phương án 1).</li>
+      <li>Chọn slogan chính.</li>
+      <li>Có giữ màu tím trong brief cũ làm màu phụ hay không (bộ này đang bỏ).</li>
+    </ul>
+    <p style="font-size:14px;color:var(--muted)">File SVG nằm trong thư mục <b>brand/</b> của repo VinTA-. Sau khi chốt sẽ dọn lại chỉ giữ phương án được chọn.</p>
+  </div>
+  <footer>VINTA · Bộ nhận diện thương hiệu, bản đề xuất 01 · 12/2026</footer>
+</section>
+</main>
