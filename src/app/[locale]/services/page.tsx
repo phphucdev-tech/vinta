@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { listActiveServicesWithOptions } from "@/server/catalog";
 import { SERVICE_CATEGORIES } from "@/server/db/schema";
 import { PageHead } from "@/components/content/PageHead";
+import { Illustration } from "@/components/brand/Illustration";
 import { MenuBoard } from "@/components/services/MenuBoard";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services">): Promise<Metadata> {
@@ -50,9 +51,12 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
             aria-labelledby={`group-${group.category}`}
           >
             <div className="wrap">
-              <h2 id={`group-${group.category}`} className="group-title">
-                {t(`categories.${group.category}`)}
-              </h2>
+              <div className="group-head">
+                <Illustration name={`cat-${group.category}`} className="group-art" sizes="180px" />
+                <h2 id={`group-${group.category}`} className="group-title">
+                  {t(`categories.${group.category}`)}
+                </h2>
+              </div>
               <MenuBoard services={group.services} locale={locale} startAt={startNumbers[index]} />
             </div>
           </section>

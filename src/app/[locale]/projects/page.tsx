@@ -24,7 +24,7 @@ function ProjectItem({ project, index, locale, resultLabel }: ProjectItemProps) 
   const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
   const result = pick(locale, project.resultVi, project.resultEn);
   return (
-    <li className="project-item">
+    <li className={project.imageUrl ? "project-item has-image" : "project-item"}>
       <span className="menu-no">{String(index + 1).padStart(2, "0")}</span>
       <div className="stack">
         <p className="eyebrow">{pick(locale, project.clientVi, project.clientEn)}</p>
@@ -45,6 +45,13 @@ function ProjectItem({ project, index, locale, resultLabel }: ProjectItemProps) 
           </div>
         ) : null}
       </div>
+      {project.imageUrl ? (
+        <div className="project-figure">
+          {/* Admin-validated URL (uploads, bundled art or https); the box keeps the 16:10 layout. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={project.imageUrl} alt="" loading="lazy" decoding="async" width={1200} height={750} />
+        </div>
+      ) : null}
     </li>
   );
 }
