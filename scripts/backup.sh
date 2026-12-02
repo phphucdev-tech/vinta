@@ -9,7 +9,11 @@ APP_DIR="${APP_DIR:-/opt/vinta}"
 KEEP_DAYS="${BACKUP_KEEP_DAYS:-14}"
 cd "$APP_DIR"
 
-docker compose exec -T -e BACKUP_KEEP_DAYS="$KEEP_DAYS" app node dist-scripts/backup-db.cjs
+# Users outside the docker group (e.g. ubuntu on the OCI VM) go through passwordless sudo.
+DOCKER="docker"
+if ! docker info >/dev/null 2>&1; then DOCKER="sudo -n docker"; fi
+
+$DOCKER compose exec -T -e BACKUP_KEEP_DAYS="$KEEP_DAYS" app node dist-scripts/backup-db.cjs
 
 STAMP="$(date -u +%Y-%m-%d_%H-%M-%S)"
 mkdir -p data/backups

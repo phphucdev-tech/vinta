@@ -1,5 +1,7 @@
-# Production stack for one small VPS: the app plus Caddy for HTTPS.
-# Usage (on the server, in /opt/vinta): docker compose pull && docker compose up -d
+# Production stack for one small VPS.
+# - Behind Cloudflare Tunnel (current setup): docker compose up -d
+#   The app listens on 127.0.0.1:${APP_PORT}; the tunnel terminates HTTPS.
+# - Without a tunnel: docker compose --profile caddy up -d   (Caddy gets Let's Encrypt certs)
 name: vinta
 
 services:
@@ -15,8 +17,9 @@ services:
       BACKUP_DIR: /app/data/backups
     volumes:
       - ./data:/app/data
-    expose:
-      - "3000"
+    # Loopback only: reachable by cloudflared/Caddy on this host, never from the internet directly.
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
     mem_limit: 512m
     logging:
       driver: json-file
@@ -26,6 +29,7 @@ services:
 
   caddy:
     image: caddy:2.10.2-alpine
+    profiles: ["caddy"]
     restart: unless-stopped
     depends_on:
       app:
@@ -35,8 +39,8 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env, e.g. vinta.store}
-      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      SITE_DOMAIN: ${SITE_DOMAIN:-}
+      ACME_EMAIL: ${ACME_EMAIL:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

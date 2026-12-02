@@ -8,6 +8,7 @@ import { getEnv } from "@/server/env";
 import { getSetting } from "@/server/settings";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import "../globals.css";
 
 // Pages read SQLite synchronously on every request; admin edits must show up immediately.
@@ -55,6 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter locale={locale} contact={contact} />
+          <RevealOnScroll />
         </NextIntlClientProvider>
       </body>
     </html>

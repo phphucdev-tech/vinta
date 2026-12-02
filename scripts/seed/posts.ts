@@ -107,7 +107,7 @@ To find out where your shop should start, [leave your number](/en/contact) and V
 
 ## Giá mặt bằng đến từ đâu
 
-VINTA lấy giá niêm yết công khai của ít nhất hai đơn vị trên thị trường cho cùng phạm vi công việc, rồi cộng 10%. Ví dụ, landing page một trang trên thị trường niêm yết từ 2.800.000 đ, nên giá mặt bằng của VINTA là **3.080.000 đ**.
+VINTA lấy giá niêm yết công khai của ít nhất hai đơn vị trên thị trường cho cùng phạm vi công việc, cộng 10%, rồi tính **mức giá học sinh, sinh viên: một nửa con số đó** cho phần việc VINTA tự làm. Ví dụ, landing page một trang trên thị trường niêm yết từ 2.800.000 đ, cộng 10% là 3.080.000 đ, nên giá mặt bằng của VINTA là **1.540.000 đ**. Tên miền, VPS, SSL là tiền trả cho nhà cung cấp nên giữ đúng giá của họ.
 
 Mục nào chưa tìm đủ hai nguồn công khai để đối chiếu, VINTA ghi **"Báo giá sau khảo sát"** thay vì tự đặt một con số.
 
@@ -132,7 +132,7 @@ Khi bạn đồng ý giá chốt, VINTA cập nhật đơn. Bạn vào trang [tr
 
 ## Where the starting price comes from
 
-VINTA takes the publicly listed prices of at least two providers for the same scope of work and adds 10%. For example, one-page landing pages are listed on the market from 2,800,000 VND, so VINTA's starting price is **3,080,000 VND**.
+VINTA takes the publicly listed prices of at least two providers for the same scope of work, adds 10%, then charges **the student price: half of that figure** for the work VINTA does itself. For example, one-page landing pages are listed on the market from 2,800,000 VND; plus 10% is 3,080,000 VND, so VINTA's starting price is **1,540,000 VND**. Domains, VPS and SSL are paid to the provider, so they stay at the provider's price.
 
 Where VINTA could not find two public sources to compare, the item says **"Quoted after survey"** instead of an invented number.
 

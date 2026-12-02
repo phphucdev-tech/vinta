@@ -84,7 +84,12 @@
     "faqAll": "Xem tất cả câu hỏi",
     "ctaTitle": "Chưa biết chọn gói nào?",
     "ctaBody": "Kể VINTA nghe shop bạn đang mất thời gian ở đâu. Trong 1 ngày làm việc, VINTA gọi lại với một đề xuất và mức giá cụ thể.",
-    "ctaButton": "Để lại số điện thoại"
+    "ctaButton": "Để lại số điện thoại",
+    "stickers": [
+      "Chatbot trả lời lúc 23:04",
+      "+1 đơn mới vào Sheets",
+      "Cọc 30% qua VietQR"
+    ]
   },
   "chatDemo": {
     "shop": "Tiệm bánh Mây",
@@ -138,7 +143,7 @@
   },
   "pricing": {
     "title": "Bảng giá",
-    "lede": "Giá mặt bằng tham chiếu giá công khai trên thị trường (cộng 10%), cập nhật 12/2026. Đây là mức thấp nhất cho phạm vi chuẩn, giá chốt báo sau khảo sát.",
+    "lede": "Giá mức học sinh, sinh viên: việc VINTA tự làm tính bằng một nửa giá tham chiếu thị trường (cộng 10%), cập nhật 12/2026. Tên miền, VPS, SSL, hosting giữ đúng giá nhà cung cấp. Đây là mức thấp nhất cho phạm vi chuẩn, giá chốt báo sau khảo sát.",
     "colService": "Dịch vụ",
     "colUnit": "Đơn vị",
     "colPrice": "Giá mặt bằng",

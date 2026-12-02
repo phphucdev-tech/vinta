@@ -3,6 +3,10 @@
 **Ngày lập:** 02/12/2026  
 **Phạm vi:** giá niêm yết công khai tại Việt Nam, nguồn được mở và đối chiếu trong giai đoạn 2025–2026.
 
+## Điều chỉnh 02/12/2026: mức giá học sinh, sinh viên
+
+Chủ site chốt hạ bảng giá xuống mức HSSV: mọi việc VINTA tự làm lấy **50%** của giá trong tài liệu này (giá thị trường × 1,10). Tên miền, VPS, SSL, hosting, phí nền tảng chatbot là chi phí trả hộ nhà cung cấp nên giữ nguyên. Gói bảo trì website là công VINTA nên cũng giảm 50%. Giá đang dùng nằm trong `scripts/seed/services.ts`.
+
 ## Công thức tính
 
 - Giá thị trường: khoảng giá công khai của tối thiểu hai đơn vị/nguồn cho cùng phạm vi hoặc phạm vi tương đương.
