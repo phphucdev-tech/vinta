@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Illustration } from "@/components/brand/Illustration";
 
 interface PageHeadProps {
   eyebrow?: string;
@@ -19,11 +20,18 @@ export function PageHead({ eyebrow, title, lede, children, art }: PageHeadProps)
       {children}
     </>
   );
-  if (!art) return <header className="wrap page-head">{text}</header>;
+  // Every inner page opens on the same hand-drawn sky so the site reads as one illustrated world.
   return (
-    <header className="wrap page-head page-head-art">
-      <div className="page-head-text">{text}</div>
-      <div className="page-head-figure">{art}</div>
-    </header>
+    <div className="page-head-band">
+      <Illustration name="bg-sky" className="scene-bg" sizes="100vw" isPriority />
+      {art ? (
+        <header className="wrap page-head page-head-art">
+          <div className="page-head-text">{text}</div>
+          <div className="page-head-figure">{art}</div>
+        </header>
+      ) : (
+        <header className="wrap page-head">{text}</header>
+      )}
+    </div>
   );
 }
