@@ -4,6 +4,7 @@ import { loginSchema } from "@/lib/validation";
 import { verifyCredentials } from "@/server/users";
 import { consumeRateLimit, RATE_LIMITS } from "@/server/rate-limit";
 import type { UserRole } from "@/server/db/schema";
+import { logger } from "@/server/logger";
 
 declare module "next-auth" {
   interface Session {
@@ -21,6 +22,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   session: { strategy: "jwt", maxAge: SESSION_MAX_AGE_SECONDS },
   pages: { signIn: "/login" },
+  // A wrong password is expected traffic, not an error; everything else goes to the app logger.
+  logger: {
+    error(error) {
+      if (error.name === "CredentialsSignin") return;
+      logger.error("auth.error", { name: error.name, message: error.message });
+    },
+    warn(code) {
+      logger.warn("auth.warn", { code });
+    },
+  },
   providers: [
     Credentials({
       credentials: { email: {}, password: {} },

@@ -327,7 +327,9 @@
     "selections": "Selected options",
     "payments": "Payments",
     "noPayments": "No payments yet.",
-    "quotePending": "Waiting for VINTA's final quote"
+    "quotePending": "Waiting for VINTA's final quote",
+    "backToLookup": "Look up another order",
+    "selectionsEmpty": "No options."
   },
   "status": {
     "new": "New",
@@ -382,7 +384,8 @@
     "orders": "Your orders",
     "empty": "No orders yet. Pick a service to get started.",
     "browse": "Browse services",
-    "view": "View order"
+    "view": "View order",
+    "logout": "Sign out"
   },
   "policies": {
     "privacy": "Privacy policy",
@@ -413,7 +416,9 @@
     "not_payable": "Nothing is due on this order right now.",
     "generic": "Something failed on our side. Try again, and message VINTA on Zalo if it keeps happening.",
     "code_exhausted": "Could not create an order code. Please submit again.",
-    "invalid_transition": "The order status does not allow this action."
+    "invalid_transition": "The order status does not allow this action.",
+    "lookup_not_found": "No order matches that code and contact. Check the code in your confirmation email.",
+    "invalid_credentials": "Wrong email or password."
   },
   "notFound": {
     "title": "This page isn't on the menu",
