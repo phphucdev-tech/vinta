@@ -19,6 +19,8 @@ export const ILLUSTRATIONS = {
   "ma-point": { width: 588, height: 664, widths: [240, 480], files: [240, 480], dir: "scene" },
   "ma-laptop": { width: 511, height: 674, widths: [240, 480], files: [240, 480], dir: "scene" },
   "ground-band": { width: 1908, height: 193, widths: [960, 1908], files: [960, 1920], dir: "scene" },
+  "bg-sky": { width: 1920, height: 640, widths: [960, 1920], files: [960, 1920], dir: "scene" },
+  "bg-market": { width: 1920, height: 960, widths: [960, 1920], files: [960, 1920], dir: "scene" },
 } as const;
 
 export type IllustrationName = keyof typeof ILLUSTRATIONS;

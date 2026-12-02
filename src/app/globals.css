@@ -2720,6 +2720,56 @@ svg {
   }
 }
 
+/* Inner pages: full-bleed sky band behind the page head. */
+.page-head-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page-head-band .scene-bg {
+  object-position: center bottom;
+}
+
+.page-head-band .page-head {
+  border-bottom: 0;
+  padding-bottom: var(--space-8);
+}
+
+.page-head-band .page-head h1 {
+  color: var(--c-white);
+  -webkit-text-stroke: 6px var(--c-ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 5px 0 var(--c-ink);
+}
+
+.page-head-band .lede {
+  max-width: 62ch;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  background: rgb(255 255 255 / 0.78);
+}
+
+.page-head-band .eyebrow {
+  justify-self: start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--c-white);
+  box-shadow: 3px 3px 0 var(--c-raspberry);
+}
+
+/* Pricing: the three packages stand in front of a row of market stalls. */
+.tiers-scene {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(160px, 22vw, 320px);
+}
+
+.market-bg {
+  object-position: center bottom;
+}
+
 /* ------------------------------------------------------------------
  * Admin (Vietnamese only, /admin). Same poster language as the site,
  * tuned for density: ink rail, paper canvas, hairline table rows.

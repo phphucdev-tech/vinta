@@ -66,7 +66,8 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
       />
 
       {tiers.length > 0 ? (
-        <section className="section block-cream" aria-labelledby="tiers-title">
+        <section className="section block-cream tiers-scene" aria-labelledby="tiers-title">
+          <Illustration name="bg-market" className="scene-bg market-bg" sizes="100vw" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <h2 id="tiers-title">{t("featuredTitle")}</h2>
