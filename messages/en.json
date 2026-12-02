@@ -152,7 +152,16 @@
     "rule1": "Project work: {percent}% deposit when you order, the rest after VINTA sends the final quote.",
     "rule2": "Domains, VPS, SSL and hosting are paid 100% upfront because VINTA pays the provider straight away.",
     "rule3": "Items marked “Quoted after survey”: order without a deposit, VINTA calls to survey and sends the final price.",
-    "rule4": "Prices exclude VAT. Need an invoice? Tick “I need a VAT invoice” when ordering."
+    "rule4": "Prices exclude VAT. Need an invoice? Tick “I need a VAT invoice” when ordering.",
+    "ribbon": "Student pricing",
+    "sign": "-50%",
+    "featuredTitle": "Three website packages, priced up front",
+    "featuredLede": "Pick a package, pay a 30% deposit online, and the rest once VINTA sets the final price after a survey.",
+    "depositToday": "Deposit today {amount}",
+    "orderTier": "Order this package",
+    "menuTitle": "The full service menu",
+    "menuLede": "Open any item to see details and estimate a price for your options.",
+    "rulesLede": "Four things to know before you pay a deposit."
   },
   "process": {
     "title": "How we work",
@@ -188,7 +197,11 @@
       }
     ],
     "warrantyTitle": "After handover",
-    "warrantyBody": "For the first 12 months VINTA fixes any defect in the code for free. After that you can renew hosting/VPS and an annual maintenance plan if you need them."
+    "warrantyBody": "For the first 12 months VINTA fixes any defect in the code for free. After that you can renew hosting/VPS and an annual maintenance plan if you need them.",
+    "stepLabel": "Step {n}",
+    "pathTitle": "From your first message to running it yourself",
+    "doneTitle": "Done! You run it yourself",
+    "doneBody": "Mã sticks around for the 12-month warranty: source-code bugs are fixed free."
   },
   "projects": {
     "title": "Projects",
