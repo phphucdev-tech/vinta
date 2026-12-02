@@ -1135,7 +1135,14 @@ svg {
   border-radius: var(--radius-card);
 }
 
-.post-card:hover h3 {
+/* Index cards are h2 (no section heading above them) but keep the h3 card size. */
+.post-card-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.post-card:hover h3,
+.post-card:hover .post-card-title {
   color: var(--c-raspberry);
 }
 

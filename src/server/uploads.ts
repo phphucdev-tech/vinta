@@ -34,7 +34,8 @@ export class UploadError extends Error {
 }
 
 export function uploadDir(): string {
-  return path.resolve(getEnv().UPLOAD_DIR);
+  // Runtime data path: keep the bundler from tracing the whole repo through it.
+  return path.resolve(/*turbopackIgnore: true*/ getEnv().UPLOAD_DIR);
 }
 
 export function detectImage(bytes: Buffer): ImageKind | null {
@@ -56,6 +57,6 @@ export async function saveUploadedImage(file: File): Promise<string> {
   const fileName = `${randomBytes(12).toString("hex")}.${kind.extension}`;
   const directory = uploadDir();
   await fs.mkdir(directory, { recursive: true });
-  await fs.writeFile(path.join(directory, fileName), bytes, { flag: "wx" });
+  await fs.writeFile(path.join(/*turbopackIgnore: true*/ directory, fileName), bytes, { flag: "wx" });
   return `${UPLOAD_URL_PREFIX}${fileName}`;
 }

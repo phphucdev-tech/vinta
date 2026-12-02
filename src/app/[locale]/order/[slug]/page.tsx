@@ -15,7 +15,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/order/[s
   const service = getActiveServiceBySlug(slug);
   if (!service) return {};
   const t = await getTranslations({ locale, namespace: "order" });
-  return pageMetadata({ locale, path: `/order/${slug}`, title: t("title", { service: pick(locale, service.nameVi, service.nameEn) }), noIndex: true });
+  return pageMetadata({ locale, path: `/order/${slug}`, title: t("title", { service: pick(locale, service.nameVi, service.nameEn) }),
+    description: pick(locale, service.summaryVi, service.summaryEn),
+    noIndex: true,
+  });
 }
 
 /** Only plain, serialisable fields cross into the client form. */

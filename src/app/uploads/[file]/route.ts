@@ -10,7 +10,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/uploads/
   const { file } = await params;
   if (!UPLOAD_NAME_PATTERN.test(file)) return new Response("Not found", { status: 404 });
   try {
-    const bytes = await fs.readFile(path.join(uploadDir(), file));
+    const bytes = await fs.readFile(path.join(/*turbopackIgnore: true*/ uploadDir(), file));
     return new Response(new Uint8Array(bytes), {
       headers: {
         "Content-Type": contentTypeFor(file),
