@@ -2493,6 +2493,233 @@ svg {
   }
 }
 
+/* ---------- illustrated scenes (local FLUX.2 klein + BiRefNet) ---------- */
+.hero-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-bg,
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-bg {
+  object-position: 78% bottom;
+}
+
+/* Keep the headline readable where the street art sits behind it. */
+.hero-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(250 246 247 / 0.9) 0%, rgb(250 246 247 / 0.55) 45%, rgb(250 246 247 / 0) 75%);
+}
+
+.scene-night,
+.road-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.scene-night .scene-bg {
+  object-position: right center;
+}
+
+.scene-night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(30 20 36 / 0.92) 0%, rgb(30 20 36 / 0.7) 55%, rgb(30 20 36 / 0.25) 100%);
+}
+
+.road-bg {
+  height: 70%;
+  object-position: center top;
+  opacity: 0.85;
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.ground-band {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+  margin-bottom: -6px;
+  pointer-events: none;
+}
+
+.ground-band-art {
+  width: min(100%, 1600px);
+  height: auto;
+}
+
+.mascot-art {
+  position: relative;
+  display: inline-block;
+}
+
+.mascot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 6px 0 rgb(30 20 36 / 0.18));
+  animation: float-y 4.6s ease-in-out infinite;
+}
+
+.mascot-wave .mascot-img {
+  transform-origin: 50% 100%;
+  animation: mascot-sway 3.2s ease-in-out infinite;
+}
+
+.mascot-sign-text {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 63%;
+  text-align: center;
+  font-size: clamp(24px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-raspberry);
+  animation: float-y 4.6s ease-in-out infinite;
+}
+
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.hero-mascot {
+  width: 150px;
+}
+
+@media (min-width: 960px) {
+  .hero-scene::before {
+    background: linear-gradient(90deg, rgb(250 246 247 / 0.92) 0%, rgb(250 246 247 / 0.6) 36%, rgb(250 246 247 / 0) 55%);
+  }
+  .hero-mascot {
+    width: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-img,
+  .mascot-sign-text {
+    animation: none;
+  }
+}
+
+/* Round 2: mascot stands on the pavement at the phone's corner; sticker-lettered headline. */
+.hero-stage .hero-mascot {
+  position: absolute;
+  z-index: 3;
+  left: -6%;
+  right: auto;
+  top: auto;
+  bottom: -4%;
+  width: 150px;
+}
+
+.hero-scene .hero-title {
+  color: var(--c-white);
+  -webkit-text-stroke: 7px var(--c-ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 6px 0 var(--c-ink);
+  letter-spacing: 0.005em;
+}
+
+.hero-scene .hero-title em {
+  color: var(--c-raspberry);
+}
+
+.hero-scene .eyebrow {
+  justify-self: start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--c-white);
+  box-shadow: 3px 3px 0 var(--c-raspberry);
+}
+
+@media (min-width: 960px) {
+  .hero-stage .hero-mascot {
+    left: -22%;
+    bottom: -6%;
+    width: 220px;
+  }
+}
+
+/* Night section: each pain point is a comic panel floating over the street. */
+.scene-night .steps {
+  gap: var(--space-4);
+}
+
+.scene-night .problem {
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--c-ink-line);
+  border-top: 2px solid var(--c-ink-line);
+  border-radius: var(--radius-card);
+  background: rgb(30 20 36 / 0.9);
+  box-shadow: 5px 5px 0 var(--c-raspberry);
+  backdrop-filter: blur(2px);
+}
+
+.scene-night .problem:nth-child(2) {
+  rotate: 0.8deg;
+}
+
+.scene-night .problem:nth-child(3) {
+  rotate: -0.6deg;
+}
+
+/* Mascot placements need more specific selectors than .mascot-art { position: relative }. */
+.cta-band .cta-mascot {
+  width: 120px;
+}
+
+.process-head .process-mascot {
+  display: none;
+}
+
+/* The hedge overlaps the bottom edge of whatever section ends the page. */
+.ground-band {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(-72px, -5vw, -32px);
+}
+
+@media (min-width: 640px) {
+  .cta-band .cta-mascot {
+    position: absolute;
+    right: 0;
+    bottom: -24px;
+    width: 190px;
+  }
+}
+
+@media (min-width: 960px) {
+  .process-head .process-mascot {
+    display: block;
+    position: absolute;
+    right: -210px;
+    top: -20px;
+    width: 170px;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Admin (Vietnamese only, /admin). Same poster language as the site,
  * tuned for density: ink rail, paper canvas, hairline table rows.

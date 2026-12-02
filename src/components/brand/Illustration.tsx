@@ -16,13 +16,14 @@ interface IllustrationProps {
  */
 export function Illustration({ name, className, sizes = "(min-width: 960px) 40vw, 90vw", isPriority = false }: IllustrationProps) {
   const art = ILLUSTRATIONS[name];
-  const srcSet = art.files.map((file, index) => `/illustrations/${name}-${file}.webp ${art.widths[index]}w`).join(", ");
+  const base = art.dir ? `/illustrations/${art.dir}/${name}` : `/illustrations/${name}`;
+  const srcSet = art.files.map((file, index) => `${base}-${file}.webp ${art.widths[index]}w`).join(", ");
   const largest = art.files[art.files.length - 1];
   return (
     // Pre-sized WebP with srcset; next/image would add a runtime optimiser for no gain here.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/illustrations/${name}-${largest}.webp`}
+      src={`${base}-${largest}.webp`}
       srcSet={srcSet}
       sizes={sizes}
       width={art.width}

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Illustration } from "@/components/brand/Illustration";
 import { Logo } from "@/components/brand/Logo";
 import { pickLocalized } from "@/lib/localize";
 import { safeExternalUrl, telHref } from "@/lib/safe-url";
@@ -18,6 +19,10 @@ export async function SiteFooter({ locale, contact }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
+    <>
+      <div className="ground-band" aria-hidden="true">
+        <Illustration name="ground-band" sizes="100vw" className="ground-band-art" />
+      </div>
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
@@ -64,5 +69,6 @@ export async function SiteFooter({ locale, contact }: SiteFooterProps) {
         </div>
       </div>
     </footer>
+    </>
   );
 }

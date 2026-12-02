@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageHead } from "@/components/content/PageHead";
 import { Mascot } from "@/components/brand/Mascot";
+import { Illustration } from "@/components/brand/Illustration";
 
 interface Step {
   title: string;
@@ -26,7 +27,8 @@ export default async function ProcessPage({ params }: PageProps<"/[locale]/proce
   return (
     <>
       <PageHead title={t("title")} lede={t("lede")} art={<Mascot pose="laptop" className="head-mascot" />} />
-      <section className="section block-cream" aria-labelledby="road-title">
+      <section className="section block-cream road-scene" aria-labelledby="road-title">
+        <Illustration name="bg-road" className="scene-bg road-bg" sizes="100vw" />
         <div className="wrap">
           <h2 id="road-title" className="visually-hidden">
             {t("pathTitle")}
