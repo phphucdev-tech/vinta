@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
-    "db:seed": "tsx --env-file-if-exists=.env --conditions=react-server scripts/seed/index.ts"
+    "db:seed": "tsx --env-file-if-exists=.env --conditions=react-server scripts/seed/index.ts",
+    "build:scripts": "esbuild scripts/seed/index.ts scripts/backup-db.ts --bundle --platform=node --format=cjs --target=node24 --conditions=react-server --external:better-sqlite3 --external:@node-rs/argon2 --outdir=dist-scripts --out-extension:.js=.cjs --log-level=warning",
+    "db:backup": "tsx --env-file-if-exists=.env scripts/backup-db.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
