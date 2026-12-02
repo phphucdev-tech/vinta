@@ -152,7 +152,16 @@
     "rule1": "Dịch vụ làm theo dự án: cọc {percent}% khi đặt, phần còn lại trả sau khi VINTA báo giá chốt.",
     "rule2": "Tên miền, VPS, SSL, hosting: thu đủ 100% vì VINTA phải trả nhà cung cấp ngay.",
     "rule3": "Mục ghi “Báo giá sau khảo sát”: bạn đặt không cần cọc, VINTA gọi khảo sát rồi gửi giá chốt.",
-    "rule4": "Giá chưa gồm VAT. Cần hoá đơn, bạn tick “Cần xuất hóa đơn” khi đặt."
+    "rule4": "Giá chưa gồm VAT. Cần hoá đơn, bạn tick “Cần xuất hóa đơn” khi đặt.",
+    "ribbon": "Giá học sinh – sinh viên",
+    "sign": "-50%",
+    "featuredTitle": "Ba gói website, giá ghi sẵn",
+    "featuredLede": "Chọn gói, cọc 30% online, phần còn lại trả khi VINTA chốt giá sau khảo sát.",
+    "depositToday": "Cọc hôm nay {amount}",
+    "orderTier": "Đặt gói này",
+    "menuTitle": "Toàn bộ menu dịch vụ",
+    "menuLede": "Bấm vào món để xem chi tiết và ước giá theo tùy chọn của bạn.",
+    "rulesLede": "Bốn điều cần biết trước khi cọc."
   },
   "process": {
     "title": "Quy trình làm việc",
@@ -188,7 +197,11 @@
       }
     ],
     "warrantyTitle": "Sau khi bàn giao",
-    "warrantyBody": "12 tháng đầu VINTA sửa miễn phí mọi lỗi phát sinh từ mã nguồn. Sau 12 tháng, bạn chọn gia hạn hosting/VPS và gói bảo trì năm nếu cần."
+    "warrantyBody": "12 tháng đầu VINTA sửa miễn phí mọi lỗi phát sinh từ mã nguồn. Sau 12 tháng, bạn chọn gia hạn hosting/VPS và gói bảo trì năm nếu cần.",
+    "stepLabel": "Bước {n}",
+    "pathTitle": "Từ lúc nhắn tới lúc dùng được",
+    "doneTitle": "Xong! Bạn tự vận hành",
+    "doneBody": "Mã ở lại bảo hành 12 tháng: lỗi mã nguồn VINTA sửa miễn phí."
   },
   "projects": {
     "title": "Dự án",
