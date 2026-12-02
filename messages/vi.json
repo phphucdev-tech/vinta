@@ -1,0 +1,437 @@
+{
+  "meta": {
+    "siteName": "VINTA",
+    "defaultTitle": "VINTA – Việc lặp lại, để VINTA lo",
+    "defaultDescription": "VINTA làm website, chatbot AI, tool AI và tự động hóa cho shop, hộ kinh doanh, doanh nghiệp nhỏ. Giá mặt bằng công khai, đặt cọc online qua PayOS.",
+    "ogTitle": "Website, chatbot AI và tự động hóa cho shop nhỏ, giá mặt bằng công khai"
+  },
+  "nav": {
+    "skip": "Bỏ qua, tới nội dung chính",
+    "home": "Trang chủ",
+    "services": "Dịch vụ",
+    "pricing": "Bảng giá",
+    "process": "Quy trình",
+    "projects": "Dự án",
+    "about": "Về VINTA",
+    "blog": "Blog",
+    "faq": "Hỏi đáp",
+    "contact": "Liên hệ",
+    "lookup": "Tra cứu đơn",
+    "login": "Đăng nhập",
+    "account": "Tài khoản",
+    "logout": "Đăng xuất",
+    "order": "Đặt dịch vụ",
+    "menu": "Mở menu",
+    "language": "Ngôn ngữ"
+  },
+  "footer": {
+    "slogan": "Việc lặp lại, để VINTA lo.",
+    "explore": "Khám phá",
+    "support": "Hỗ trợ",
+    "contact": "Liên hệ",
+    "policies": "Chính sách",
+    "privacy": "Bảo mật thông tin",
+    "terms": "Điều khoản dịch vụ",
+    "refund": "Chính sách hoàn cọc",
+    "rights": "© {year} VINTA – Việt Nam Tự động hóa.",
+    "payNote": "Thanh toán qua PayOS (VietQR), tiền vào thẳng tài khoản ngân hàng của VINTA."
+  },
+  "home": {
+    "eyebrow": "Dịch vụ AI & tự động hóa cho shop nhỏ",
+    "titleLead": "Việc lặp lại,",
+    "titleAccent": "để VINTA lo.",
+    "lede": "Khách hỏi giá lúc 11 giờ đêm, đơn chép tay từ Messenger sang sổ, lịch hẹn nhắc bằng trí nhớ. VINTA dựng website, chatbot và luồng tự động để mấy việc đó tự chạy, còn bạn lo bán hàng.",
+    "ctaOrder": "Chọn dịch vụ, xem giá",
+    "ctaTalk": "Nhắn VINTA tư vấn",
+    "factWarranty": "<b>12 tháng</b> bảo hành lỗi mã nguồn",
+    "factDeposit": "Cọc <b>30%</b>, phần còn lại trả khi chốt giá",
+    "factLowtech": "Hướng dẫn <b>1-1</b> đến khi bạn dùng được",
+    "ticker": [
+      "Trả lời “còn size M không” lúc 23:40",
+      "Chép đơn Messenger vào Google Sheets",
+      "Nhắc lịch hẹn qua Zalo trước 2 tiếng",
+      "Gửi email xác nhận khi khách chuyển khoản",
+      "Báo tồn kho dưới 5 cái về Telegram",
+      "Tổng hợp doanh thu cuối ngày"
+    ],
+    "problemsEyebrow": "Nghe quen không",
+    "problemsTitle": "Ba chỗ mất thời gian nhất của một shop nhỏ",
+    "problems": [
+      {
+        "title": "Trả lời đi trả lời lại",
+        "body": "Giá bao nhiêu, ship mấy ngày, còn màu đỏ không. Một câu hỏi lặp lại vài chục lần mỗi ngày, trên ba nền tảng khác nhau."
+      },
+      {
+        "title": "Chép đơn bằng tay",
+        "body": "Đơn đến từ Facebook, Zalo, website. Mỗi đơn chép lại một lần vào sổ hoặc Excel, sai một số điện thoại là mất khách."
+      },
+      {
+        "title": "Quên nhắc, quên báo",
+        "body": "Khách đặt lịch tuần sau, đến hôm đó không ai nhắc. Hàng sắp hết, phát hiện khi đã hết."
+      }
+    ],
+    "showcaseEyebrow": "Bạn sẽ thấy gì trên điện thoại",
+    "showcaseTitle": "Chatbot trả lời, đơn tự vào bảng tính",
+    "showcaseBody": "Đây là đúng màn hình khách và bạn sẽ thấy sau khi VINTA bàn giao: chatbot đọc bảng giá của shop để trả lời, đơn chốt xong tự ghi vào Google Sheets kèm giờ.",
+    "menuEyebrow": "Menu dịch vụ",
+    "menuTitle": "Chọn món, xem giá mặt bằng ngay",
+    "menuLede": "Giá mặt bằng là mức thấp nhất cho phạm vi chuẩn. Giá chốt VINTA báo sau khi khảo sát nhu cầu của bạn.",
+    "menuAll": "Xem đủ menu và tuỳ chọn",
+    "processEyebrow": "Cách VINTA làm",
+    "processTitle": "7 bước, bạn biết mình đang ở bước nào",
+    "processLink": "Xem chi tiết từng bước",
+    "faqTitle": "Mấy câu khách hay hỏi trước khi cọc",
+    "faqAll": "Xem tất cả câu hỏi",
+    "ctaTitle": "Chưa biết chọn gói nào?",
+    "ctaBody": "Kể VINTA nghe shop bạn đang mất thời gian ở đâu. Trong 1 ngày làm việc, VINTA gọi lại với một đề xuất và mức giá cụ thể.",
+    "ctaButton": "Để lại số điện thoại"
+  },
+  "chatDemo": {
+    "shop": "Tiệm bánh Mây",
+    "online": "Chatbot đang trả lời",
+    "q1": "Bánh bông lan trứng muối còn không shop?",
+    "a1": "Dạ còn ạ. Hộp 6 cái 120.000đ, hộp 12 cái 225.000đ. Chị lấy hộp nào ạ?",
+    "q2": "Hộp 12, giao Q.3 chiều nay được không?",
+    "a2": "Được ạ, phí ship Q.3 là 20.000đ. Em gửi chị mã QR chuyển khoản nhé.",
+    "meta": "Đơn đã ghi vào Google Sheets",
+    "sheetTitle": "Đơn hàng – tháng 12",
+    "colNo": "#",
+    "colCustomer": "Khách",
+    "colTotal": "Tổng",
+    "rows": [
+      [
+        "101",
+        "Chị Hạnh – Q.10",
+        "120.000"
+      ],
+      [
+        "102",
+        "Anh Tú – Thủ Đức",
+        "345.000"
+      ],
+      [
+        "103",
+        "Chị Ngân – Q.3",
+        "245.000"
+      ]
+    ]
+  },
+  "services": {
+    "title": "Dịch vụ",
+    "lede": "Những món VINTA đang nhận làm, chia theo ba nhóm. Bấm vào từng món để xem tuỳ chọn và giá mặt bằng.",
+    "categories": {
+      "ai": "Website, chatbot & AI",
+      "operations": "Tự động hóa & tích hợp",
+      "infrastructure": "Hạ tầng & bảo trì"
+    },
+    "from": "từ",
+    "per": "/ {unit}",
+    "quoteAfterSurvey": "Báo giá sau khảo sát",
+    "fullPayment": "Thu đủ 100%",
+    "deposit": "Cọc {percent}%",
+    "delivery": "Thời gian làm",
+    "orderThis": "Đặt dịch vụ này",
+    "askFirst": "Hỏi VINTA trước",
+    "whatYouGet": "Bạn nhận được gì",
+    "options": "Tuỳ chọn có thể chọn khi đặt",
+    "empty": "VINTA đang cập nhật menu dịch vụ. Bạn nhắn VINTA để được tư vấn trực tiếp nhé."
+  },
+  "pricing": {
+    "title": "Bảng giá",
+    "lede": "Giá mặt bằng tham chiếu giá công khai trên thị trường (cộng 10%), cập nhật 12/2026. Đây là mức thấp nhất cho phạm vi chuẩn, giá chốt báo sau khảo sát.",
+    "colService": "Dịch vụ",
+    "colUnit": "Đơn vị",
+    "colPrice": "Giá mặt bằng",
+    "colPayment": "Thanh toán",
+    "rules": "Cách VINTA thu tiền",
+    "rule1": "Dịch vụ làm theo dự án: cọc {percent}% khi đặt, phần còn lại trả sau khi VINTA báo giá chốt.",
+    "rule2": "Tên miền, VPS, SSL, hosting: thu đủ 100% vì VINTA phải trả nhà cung cấp ngay.",
+    "rule3": "Mục ghi “Báo giá sau khảo sát”: bạn đặt không cần cọc, VINTA gọi khảo sát rồi gửi giá chốt.",
+    "rule4": "Giá chưa gồm VAT. Cần hoá đơn, bạn tick “Cần xuất hóa đơn” khi đặt."
+  },
+  "process": {
+    "title": "Quy trình làm việc",
+    "lede": "Bảy bước từ lúc bạn nhắn tới lúc bạn tự dùng được. Mỗi bước đều có người của VINTA phụ trách và cập nhật trạng thái đơn.",
+    "steps": [
+      {
+        "title": "Tiếp nhận nhu cầu",
+        "body": "Bạn đặt dịch vụ trên web hoặc nhắn Zalo. VINTA ghi lại bạn đang làm tay việc gì, mất bao lâu mỗi ngày."
+      },
+      {
+        "title": "Khảo sát thực tế",
+        "body": "Gọi video hoặc ghé tận nơi nếu cần. VINTA xem bạn đang dùng Facebook, Zalo, Excel hay sổ tay."
+      },
+      {
+        "title": "Tư vấn & báo giá",
+        "body": "Bạn nhận báo giá chốt qua email. Phần đã cọc được trừ thẳng vào giá chốt."
+      },
+      {
+        "title": "Thiết kế giao diện",
+        "body": "Bạn xem bản thiết kế trước khi VINTA lập trình. Sửa ở bước này không tốn thêm phí."
+      },
+      {
+        "title": "Lập trình & tích hợp AI",
+        "body": "VINTA dựng tính năng, nối với Zalo OA, Fanpage, Google Sheets và cổng thanh toán của bạn."
+      },
+      {
+        "title": "Kiểm thử",
+        "body": "Chạy thử với dữ liệu thật của shop. Chatbot không chắc câu trả lời thì chuyển cho nhân viên."
+      },
+      {
+        "title": "Bàn giao & hướng dẫn",
+        "body": "Hướng dẫn 1-1 cho bạn và nhân viên, kèm video quay lại. Bảo hành lỗi mã nguồn 12 tháng."
+      }
+    ],
+    "warrantyTitle": "Sau khi bàn giao",
+    "warrantyBody": "12 tháng đầu VINTA sửa miễn phí mọi lỗi phát sinh từ mã nguồn. Sau 12 tháng, bạn chọn gia hạn hosting/VPS và gói bảo trì năm nếu cần."
+  },
+  "projects": {
+    "title": "Dự án",
+    "lede": "Những gì VINTA đã dựng và đang chạy. Mục gắn nhãn “Bản trình diễn” là bản dựng để bạn bấm thử trước khi đặt.",
+    "result": "Kết quả",
+    "empty": "VINTA đang cập nhật dự án. Muốn xem bản trình diễn trực tiếp, bạn nhắn VINTA nhé."
+  },
+  "about": {
+    "title": "Về VINTA",
+    "storyTitle": "VINTA bắt đầu từ đâu",
+    "missionTitle": "VINTA muốn làm gì",
+    "teamTitle": "Những người bạn sẽ làm việc cùng",
+    "valuesTitle": "Ba điều VINTA giữ",
+    "values": [
+      {
+        "title": "Giá nói trước",
+        "body": "Giá mặt bằng công khai trên web. Báo giá chốt bằng văn bản trước khi làm."
+      },
+      {
+        "title": "Nói bằng lời thường",
+        "body": "Không bắt bạn học từ chuyên môn. Bạn hỏi bao nhiêu lần VINTA giải thích bấy nhiêu lần."
+      },
+      {
+        "title": "Bàn giao xong vẫn ở đó",
+        "body": "12 tháng bảo hành mã nguồn, có số điện thoại người làm trực tiếp cho dự án của bạn."
+      }
+    ],
+    "teamEmpty": "Thông tin đội ngũ đang được cập nhật."
+  },
+  "blog": {
+    "title": "Blog",
+    "lede": "Ghi chép từ những lần VINTA ngồi cùng chủ shop: việc gì nên tự động, việc gì nên để người làm.",
+    "all": "Tất cả",
+    "readMore": "Đọc bài",
+    "minutes": "{count} phút đọc",
+    "empty": "Chưa có bài viết trong mục này.",
+    "back": "Về danh sách bài",
+    "related": "Đọc tiếp"
+  },
+  "faq": {
+    "title": "Hỏi đáp",
+    "lede": "Câu nào chưa có ở đây, bạn nhắn VINTA qua Zalo hoặc form liên hệ.",
+    "groups": {
+      "general": "Chung",
+      "payment": "Thanh toán & cọc",
+      "technical": "Kỹ thuật"
+    },
+    "empty": "Chưa có câu hỏi nào."
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "lede": "Để lại số điện thoại, VINTA gọi lại trong giờ làm việc. Gấp thì nhắn Zalo.",
+    "formTitle": "Đăng ký tư vấn",
+    "name": "Họ tên",
+    "phone": "Số điện thoại",
+    "email": "Email (không bắt buộc)",
+    "company": "Tên shop / công ty (không bắt buộc)",
+    "topic": "Bạn quan tâm",
+    "topicNone": "Chưa chắc, cần tư vấn",
+    "message": "Bạn đang mất thời gian ở việc gì?",
+    "messageHint": "Càng cụ thể VINTA báo giá càng sát: số đơn mỗi ngày, đang bán trên Facebook hay Zalo.",
+    "submit": "Gửi cho VINTA",
+    "sending": "Đang gửi…",
+    "success": "VINTA đã nhận thông tin. Trong giờ làm việc, sẽ có người gọi lại cho bạn trong vòng 4 tiếng.",
+    "phoneLabel": "Điện thoại",
+    "emailLabel": "Email",
+    "zaloLabel": "Zalo",
+    "addressLabel": "Địa chỉ",
+    "hoursLabel": "Giờ làm việc"
+  },
+  "order": {
+    "title": "Đặt {service}",
+    "lede": "Chọn tuỳ chọn để xem giá mặt bằng. Giá chốt VINTA báo sau khi khảo sát, phần cọc được trừ vào giá chốt.",
+    "stepOptions": "1. Chọn tuỳ chọn",
+    "stepInfo": "2. Thông tin của bạn",
+    "stepInvoice": "Hóa đơn",
+    "included": "Đã gồm {count}",
+    "perUnit": "+{price} mỗi đơn vị thêm",
+    "addonPrice": "+{price}",
+    "name": "Họ tên",
+    "phone": "Số điện thoại",
+    "email": "Email",
+    "emailHint": "Email đã có tài khoản VINTA thì đơn tự gắn vào tài khoản đó.",
+    "company": "Công ty / tên shop (không bắt buộc)",
+    "requirements": "Mô tả nhu cầu",
+    "requirementsHint": "Shop bán gì, đang làm tay việc nào, có sẵn website/Fanpage chưa.",
+    "needsInvoice": "Cần xuất hóa đơn",
+    "invoiceCompany": "Tên công ty trên hóa đơn",
+    "invoiceTaxCode": "Mã số thuế",
+    "invoiceAddress": "Địa chỉ công ty",
+    "invoiceEmail": "Email nhận hóa đơn",
+    "acceptTerms": "Tôi đồng ý với <terms>điều khoản dịch vụ</terms> và <refund>chính sách hoàn cọc</refund>.",
+    "summaryTitle": "Giá mặt bằng",
+    "summaryFrom": "từ",
+    "summaryNote": "Giá chốt VINTA báo sau khi khảo sát.",
+    "summaryBase": "Giá nền",
+    "summaryDeposit": "Cọc hôm nay ({percent}%)",
+    "summaryFull": "Thanh toán hôm nay (100%)",
+    "summaryQuote": "Dịch vụ này báo giá sau khảo sát. Bạn đặt không cần cọc, VINTA gọi lại trong 1 ngày làm việc.",
+    "submitDeposit": "Đặt và cọc {amount}",
+    "submitFull": "Đặt và thanh toán {amount}",
+    "submitQuote": "Gửi yêu cầu khảo sát",
+    "submitting": "Đang tạo đơn…",
+    "secureNote": "Bạn sẽ được chuyển sang trang PayOS để quét mã VietQR. VINTA không lưu thông tin thẻ hay tài khoản ngân hàng.",
+    "createdTitle": "VINTA đã nhận yêu cầu",
+    "createdBody": "VINTA sẽ gọi khảo sát trong 1 ngày làm việc. Giữ mã đơn để tra cứu tiến độ.",
+    "quoteExtra": "Báo giá sau khảo sát"
+  },
+  "payment": {
+    "successTitle": "Thanh toán xong, cảm ơn bạn",
+    "successBody": "VINTA đã nhận tiền cho đơn này. Email xác nhận đã gửi tới {email}.",
+    "pendingTitle": "VINTA đang chờ ngân hàng xác nhận",
+    "pendingBody": "Thường mất dưới 1 phút. Trang này tự tải lại, bạn không cần chuyển khoản lần nữa.",
+    "cancelTitle": "Bạn đã huỷ thanh toán",
+    "cancelBody": "Đơn {code} vẫn được giữ. Khi sẵn sàng, bạn thanh toán lại từ trang tra cứu đơn.",
+    "notFoundTitle": "Không tìm thấy đơn",
+    "notFoundBody": "Đường dẫn thiếu mã đơn hoặc mã không đúng. Bạn tra cứu lại bằng mã đơn và số điện thoại nhé.",
+    "orderCode": "Mã đơn",
+    "keepCode": "Giữ mã này để tra cứu tiến độ.",
+    "trackOrder": "Xem tiến độ đơn",
+    "backHome": "Về trang chủ",
+    "refresh": "Tải lại"
+  },
+  "lookup": {
+    "title": "Tra cứu đơn hàng",
+    "lede": "Nhập mã đơn (dạng VT-261202-K7QM) và email hoặc số điện thoại bạn dùng khi đặt.",
+    "code": "Mã đơn",
+    "contact": "Email hoặc số điện thoại",
+    "submit": "Tra cứu",
+    "notFound": "Không có đơn nào khớp mã và thông tin liên hệ này. Bạn kiểm tra lại mã trong email xác nhận nhé.",
+    "loginHint": "Có tài khoản? <link>Đăng nhập</link> để xem toàn bộ đơn.",
+    "service": "Dịch vụ",
+    "status": "Trạng thái",
+    "createdAt": "Ngày đặt",
+    "estimate": "Giá mặt bằng",
+    "quoted": "Giá chốt",
+    "paid": "Đã trả",
+    "due": "Cần thanh toán",
+    "payNow": "Thanh toán {amount}",
+    "history": "Lịch sử đơn",
+    "selections": "Tuỳ chọn đã chọn",
+    "payments": "Giao dịch",
+    "noPayments": "Chưa có giao dịch nào.",
+    "quotePending": "Đang chờ VINTA báo giá chốt"
+  },
+  "status": {
+    "new": "Mới",
+    "awaiting_deposit": "Chờ cọc",
+    "deposited": "Đã cọc",
+    "quoted": "Đã báo giá",
+    "in_progress": "Đang thực hiện",
+    "completed": "Hoàn thành",
+    "cancelled": "Đã huỷ"
+  },
+  "paymentStatus": {
+    "pending": "Đang chờ",
+    "paid": "Đã nhận",
+    "cancelled": "Đã huỷ",
+    "expired": "Hết hạn",
+    "failed": "Lỗi tạo link"
+  },
+  "paymentKind": {
+    "deposit": "Cọc",
+    "balance": "Phần còn lại",
+    "full": "Thanh toán đủ"
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập",
+    "loginLede": "Xem lịch sử đơn và thanh toán phần còn lại.",
+    "registerTitle": "Tạo tài khoản",
+    "registerLede": "Đơn bạn từng đặt bằng email này sẽ tự hiện trong tài khoản.",
+    "name": "Họ tên",
+    "email": "Email",
+    "phone": "Số điện thoại (không bắt buộc)",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 8 ký tự.",
+    "loginSubmit": "Đăng nhập",
+    "registerSubmit": "Tạo tài khoản",
+    "noAccount": "Chưa có tài khoản? <link>Tạo tài khoản</link>",
+    "haveAccount": "Đã có tài khoản? <link>Đăng nhập</link>",
+    "forgot": "Quên mật khẩu?",
+    "forgotTitle": "Quên mật khẩu",
+    "forgotLede": "Nhập email tài khoản, VINTA gửi đường dẫn đặt lại mật khẩu (dùng được 30 phút).",
+    "forgotSubmit": "Gửi đường dẫn",
+    "forgotSent": "Nếu email này có tài khoản, đường dẫn đặt lại mật khẩu đã được gửi. Bạn kiểm tra cả hộp thư spam nhé.",
+    "resetTitle": "Đặt mật khẩu mới",
+    "resetSubmit": "Lưu mật khẩu mới",
+    "resetDone": "Đã đổi mật khẩu. Bạn đăng nhập bằng mật khẩu mới nhé.",
+    "resetInvalid": "Đường dẫn đã hết hạn hoặc đã được dùng. Bạn yêu cầu đường dẫn mới nhé.",
+    "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+    "working": "Đang xử lý…"
+  },
+  "account": {
+    "title": "Xin chào, {name}",
+    "lede": "Toàn bộ đơn gắn với email {email}.",
+    "orders": "Đơn của bạn",
+    "empty": "Bạn chưa có đơn nào. Chọn một dịch vụ để bắt đầu.",
+    "browse": "Xem menu dịch vụ",
+    "view": "Xem đơn"
+  },
+  "policies": {
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ",
+    "refund": "Chính sách hoàn cọc"
+  },
+  "errors": {
+    "name_required": "Bạn nhập họ tên nhé.",
+    "phone_invalid": "Số điện thoại chưa đúng (ví dụ 0912 345 678).",
+    "email_invalid": "Email chưa đúng định dạng.",
+    "too_long": "Nội dung dài quá.",
+    "terms_required": "Bạn cần đồng ý điều khoản để đặt.",
+    "invoice_company_required": "Bạn nhập tên công ty trên hóa đơn.",
+    "tax_code_invalid": "Mã số thuế gồm 10 hoặc 13 chữ số.",
+    "invoice_address_required": "Bạn nhập địa chỉ công ty.",
+    "message_required": "Bạn kể ngắn gọn nhu cầu nhé.",
+    "order_code_invalid": "Mã đơn có dạng VT-261202-K7QM.",
+    "contact_required": "Bạn nhập email hoặc số điện thoại.",
+    "password_too_short": "Mật khẩu cần ít nhất 8 ký tự.",
+    "password_required": "Bạn nhập mật khẩu.",
+    "token_invalid": "Đường dẫn không hợp lệ.",
+    "service_invalid": "Dịch vụ không hợp lệ.",
+    "service_not_found": "Dịch vụ này không còn nhận đặt.",
+    "invalid_selection": "Tuỳ chọn không hợp lệ, bạn chọn lại giúp VINTA.",
+    "email_taken": "Email này đã có tài khoản. Bạn đăng nhập hoặc dùng “Quên mật khẩu”.",
+    "rate_limited": "Bạn thao tác hơi nhanh. Thử lại sau vài phút nhé.",
+    "payment_unavailable": "Chưa tạo được link thanh toán. Đơn đã được lưu, bạn thử lại từ trang tra cứu đơn hoặc nhắn VINTA.",
+    "not_payable": "Đơn này hiện không có khoản nào cần thanh toán.",
+    "generic": "Có lỗi khi xử lý. Bạn thử lại, nếu vẫn lỗi hãy nhắn Zalo cho VINTA.",
+    "code_exhausted": "Chưa tạo được mã đơn, bạn bấm gửi lại giúp VINTA.",
+    "invalid_transition": "Đơn đang ở trạng thái không cho phép thao tác này."
+  },
+  "notFound": {
+    "title": "Trang này không có trong menu",
+    "body": "Đường dẫn có thể đã đổi. Bạn quay lại trang chủ hoặc xem menu dịch vụ nhé.",
+    "home": "Về trang chủ",
+    "services": "Xem dịch vụ"
+  },
+  "errorPage": {
+    "title": "VINTA gặp lỗi khi tải trang",
+    "body": "Lỗi đã được ghi lại. Bạn thử tải lại, nếu vẫn lỗi hãy nhắn Zalo cho VINTA.",
+    "retry": "Thử lại"
+  },
+  "mock": {
+    "title": "Cổng thanh toán giả lập",
+    "body": "Máy chủ đang chạy chế độ PAYOS_MODE=mock. Không có tiền thật nào được chuyển.",
+    "amount": "Số tiền",
+    "pay": "Giả lập thanh toán thành công",
+    "cancel": "Giả lập huỷ",
+    "notFound": "Không có link thanh toán này."
+  }
+}
