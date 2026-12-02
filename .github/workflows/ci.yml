@@ -35,7 +35,8 @@ jobs:
         run: npx eslint src scripts tests playwright.config.ts
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        # Route types (PageProps, LayoutProps) are generated, not committed.
+        run: npm run typecheck
 
       - name: Unit and integration tests
         run: npm test
