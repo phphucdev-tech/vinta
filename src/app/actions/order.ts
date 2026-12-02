@@ -9,6 +9,7 @@ import { consumeRateLimit, RATE_LIMITS } from "@/server/rate-limit";
 import { clientIp } from "@/server/request-meta";
 import { getSessionUser } from "@/server/session";
 import { createOrder, getOrderByCode, lookupOrder, OrderError } from "@/server/orders";
+import { canAccessOrder, grantOrderAccess } from "@/server/order-access";
 import { amountDue, startPayment } from "@/server/payments/service";
 import { notifyAdmin } from "@/server/notify";
 import { getEnv } from "@/server/env";
@@ -94,24 +95,29 @@ export async function placeOrderAction(_previous: ActionState, formData: FormDat
   redirect(checkout.url);
 }
 
-/** Pay again from the lookup page: proves access with code + email/phone, or by owning the order. */
+/** Guest lookup: code + email/phone grants a short-lived access cookie, then the detail page renders. */
+export async function lookupOrderAction(_previous: ActionState, formData: FormData): Promise<ActionState> {
+  const values = echoValues(formData, ["code", "contact"]);
+  const ip = await clientIp();
+  if (!consumeRateLimit(`lookup:${ip}`, RATE_LIMITS.lookup)) return { status: "error", error: "rate_limited", values };
+
+  const parsed = lookupInputSchema.safeParse(values);
+  if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error), values };
+  const order = lookupOrder(parsed.data.code, parsed.data.contact);
+  if (!order) return { status: "error", error: "lookup_not_found", values };
+
+  await grantOrderAccess(order.code);
+  const locale = await getLocale();
+  redirect(`${locale === "en" ? "/en" : ""}/order-lookup?code=${encodeURIComponent(order.code)}`);
+}
+
+/** Pay again from the lookup page or account: only for someone who may already view the order. */
 export async function payOrderAction(_previous: ActionState, formData: FormData): Promise<ActionState> {
   const ip = await clientIp();
   if (!consumeRateLimit(`payment:${ip}`, RATE_LIMITS.payment)) return { status: "error", error: "rate_limited" };
 
-  const code = formText(formData, "code");
-  const contact = formText(formData, "contact");
-  const sessionUser = await getSessionUser();
-  const owned = sessionUser ? getOrderByCode(code.trim().toUpperCase()) : null;
-  const ownsOrder = owned !== null && sessionUser !== null && (owned.userId === sessionUser.id || sessionUser.role === "admin");
-
-  let order: Order | null = ownsOrder ? owned : null;
-  if (!order) {
-    const parsed = lookupInputSchema.safeParse({ code, contact });
-    if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error) };
-    order = lookupOrder(parsed.data.code, parsed.data.contact);
-  }
-  if (!order) return { status: "error", error: "not_payable" };
+  const order = getOrderByCode(formText(formData, "code").trim().toUpperCase());
+  if (!order || !(await canAccessOrder(order, await getSessionUser()))) return { status: "error", error: "not_payable" };
   if (!amountDue(order)) return { status: "error", error: "not_payable" };
 
   const checkout = await checkoutFor(order);

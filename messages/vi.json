@@ -327,7 +327,9 @@
     "selections": "Tuỳ chọn đã chọn",
     "payments": "Giao dịch",
     "noPayments": "Chưa có giao dịch nào.",
-    "quotePending": "Đang chờ VINTA báo giá chốt"
+    "quotePending": "Đang chờ VINTA báo giá chốt",
+    "backToLookup": "Tra cứu đơn khác",
+    "selectionsEmpty": "Không có tuỳ chọn."
   },
   "status": {
     "new": "Mới",
@@ -382,7 +384,8 @@
     "orders": "Đơn của bạn",
     "empty": "Bạn chưa có đơn nào. Chọn một dịch vụ để bắt đầu.",
     "browse": "Xem menu dịch vụ",
-    "view": "Xem đơn"
+    "view": "Xem đơn",
+    "logout": "Đăng xuất"
   },
   "policies": {
     "privacy": "Chính sách bảo mật",
@@ -413,7 +416,9 @@
     "not_payable": "Đơn này hiện không có khoản nào cần thanh toán.",
     "generic": "Có lỗi khi xử lý. Bạn thử lại, nếu vẫn lỗi hãy nhắn Zalo cho VINTA.",
     "code_exhausted": "Chưa tạo được mã đơn, bạn bấm gửi lại giúp VINTA.",
-    "invalid_transition": "Đơn đang ở trạng thái không cho phép thao tác này."
+    "invalid_transition": "Đơn đang ở trạng thái không cho phép thao tác này.",
+    "lookup_not_found": "Không có đơn nào khớp mã và thông tin liên hệ này. Bạn kiểm tra lại mã trong email xác nhận nhé.",
+    "invalid_credentials": "Email hoặc mật khẩu không đúng."
   },
   "notFound": {
     "title": "Trang này không có trong menu",

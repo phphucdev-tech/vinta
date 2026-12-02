@@ -925,10 +925,27 @@ svg {
   font-size: 14.5px;
 }
 
-.summary-lines div {
+.summary-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-lines > div,
+.summary-lines > li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  padding-block: 6px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.summary-lines dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
 }
 
 .order-code {
@@ -1624,4 +1641,43 @@ svg {
 
 .btn-row form {
   margin: 0;
+}
+
+/* ---------- account orders ---------- */
+.order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px var(--space-3);
+  padding: var(--space-4);
+  border: var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--c-white);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 120ms ease;
+}
+
+.order-row:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--c-ink);
+}
+
+.order-row:focus-visible {
+  outline: 3px solid var(--c-raspberry);
+  outline-offset: 2px;
+}
+
+@media (min-width: 760px) {
+  .order-row {
+    grid-template-columns: 170px 1fr 110px 140px auto;
+    align-items: center;
+  }
 }
