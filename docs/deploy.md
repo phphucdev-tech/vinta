@@ -89,6 +89,23 @@ Nếu package `vinta-web` trên GitHub để private, đăng nhập một lần 
 echo "<token>" | docker login ghcr.io -u phphucdev-tech --password-stdin
 ```
 
+## 2b. Máy đã có Cloudflare Tunnel (cách đang dùng cho vinta.hoangphuc.store)
+
+VM OCI `e1` (Ubuntu 24.04) đã phục vụ các site `*.hoangphuc.store` qua `cloudflared`, nên không cần Caddy và không mở cổng 80/443:
+
+- `docker compose up -d` chỉ chạy `app`, nghe ở `127.0.0.1:${APP_PORT}` (đặt `APP_PORT=3010` trong `.env`).
+- Thêm vào `/etc/cloudflared/config.yml`, **trước** dòng `- service: http_status:404`:
+
+  ```yaml
+    - hostname: vinta.hoangphuc.store
+      service: http://127.0.0.1:3010
+  ```
+
+- `sudo cloudflared tunnel ingress validate`, rồi `sudo cloudflared tunnel route dns <tên-tunnel> vinta.hoangphuc.store`, rồi `sudo systemctl restart cloudflared`.
+- User `ubuntu` không nằm trong nhóm docker: script và workflow tự dùng `sudo -n docker`.
+
+Caddy chỉ cần khi chạy trên máy không có tunnel: `docker compose --profile caddy up -d`.
+
 ## 3. Chạy lần đầu
 
 Trỏ DNS `A` của `vinta.store` và `www.vinta.store` về IP VPS trước, Caddy cần nó để lấy chứng chỉ.
