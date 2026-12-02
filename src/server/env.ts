@@ -11,7 +11,7 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   SITE_URL: z.string().url().default("http://localhost:3000"),
   DATABASE_PATH: z.string().default("./data/vinta.db"),
-  UPLOAD_DIR: z.string().default("./public/uploads"),
+  UPLOAD_DIR: z.string().default("./data/uploads"),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
   ADMIN_EMAIL: optionalText,
   ADMIN_PASSWORD: optionalText,
