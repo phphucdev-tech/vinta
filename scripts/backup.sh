@@ -16,11 +16,13 @@ if ! docker info >/dev/null 2>&1; then DOCKER="sudo -n docker"; fi
 $DOCKER compose exec -T -e BACKUP_KEEP_DAYS="$KEEP_DAYS" app node dist-scripts/backup-db.cjs
 
 STAMP="$(date -u +%Y-%m-%d_%H-%M-%S)"
-mkdir -p data/backups
-if [ -d data/uploads ]; then
-  tar -czf "data/backups/uploads-$STAMP.tar.gz" -C data uploads
-fi
-find data/backups -name 'uploads-*.tar.gz' -mtime +"$KEEP_DAYS" -delete
+# Runs inside the container: ./data belongs to the container user (uid 1000), not the SSH user.
+$DOCKER compose exec -T app sh -c "
+  cd /app/data &&
+  mkdir -p backups &&
+  if [ -d uploads ]; then tar -czf backups/uploads-$STAMP.tar.gz uploads; fi &&
+  find backups -name 'uploads-*.tar.gz' -mtime +$KEEP_DAYS -delete
+"
 
 if [ -n "${BACKUP_RCLONE_REMOTE:-}" ]; then
   rclone copy data/backups "$BACKUP_RCLONE_REMOTE" --max-age 25h

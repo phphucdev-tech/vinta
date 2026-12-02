@@ -1,0 +1,44 @@
+name: Export image
+
+# Manual fallback when the server cannot pull from GHCR (private package, no registry
+# credentials on the VPS): saves the image as a gzipped tarball artifact. Load it on the
+# server with:  gunzip -c vinta-web.tar.gz | sudo docker load
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag (latest or sha-xxxxxxx)"
+        required: true
+        default: latest
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save image
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in latest|sha-[0-9a-f]*) ;; *) echo "bad tag"; exit 1 ;; esac
+          image="ghcr.io/${{ github.repository_owner }}/vinta-web:$TAG"
+          docker pull "$image"
+          docker tag "$image" ghcr.io/phphucdev-tech/vinta-web:latest
+          docker save "$image" ghcr.io/phphucdev-tech/vinta-web:latest | gzip -1 > vinta-web.tar.gz
+          ls -lh vinta-web.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vinta-web-image
+          path: vinta-web.tar.gz
+          retention-days: 3
