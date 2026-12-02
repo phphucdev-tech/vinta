@@ -43,7 +43,7 @@ export async function BlogIndex({ locale, posts, categories, activeCategory }: B
               {posts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.slug}`} className="post-card">
                   <p className="eyebrow">{post.category ? pick(locale, post.category.nameVi, post.category.nameEn) : t("title")}</p>
-                  <h3>{pick(locale, post.titleVi, post.titleEn)}</h3>
+                  <h2 className="post-card-title">{pick(locale, post.titleVi, post.titleEn)}</h2>
                   <p className="muted">{pick(locale, post.excerptVi, post.excerptEn)}</p>
                   <p className="post-meta">
                     {post.publishedAt ? <time dateTime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt, locale)}</time> : null}

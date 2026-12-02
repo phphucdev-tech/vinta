@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./src/assets/fonts/**", "./drizzle/**"],
   },
+  // process.cwd()-relative reads make the tracer copy the whole repo; keep runtime data,
+  // brand sources and tests out of the bundle (the SQLite file must never ship in an image).
+  outputFileTracingExcludes: {
+    "/**": ["./data/**", "./backups/**", "./brand/**", "./research/**", "./tests/**", "./.vitest/**", "./scripts/**", "./public/**"],
+  },
   experimental: {
     // Uploads go through a route handler; server action bodies only carry form fields.
     serverActions: { bodySizeLimit: "1mb" },
