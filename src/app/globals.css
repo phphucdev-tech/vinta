@@ -2061,6 +2061,101 @@ svg {
   }
 }
 
+/* ---------- generated sticker art ---------- */
+/* Faint loop-and-sparkle doodles (rose on paper) behind the soft colour blocks. */
+.block-cream,
+.block-blush {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23f4c6d4' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M24 40c0-12 18-12 18-2s-14 10-14 0c0-8 10-10 18-7'/%3E%3Cpath d='M120 130c0-12 18-12 18-2s-14 10-14 0c0-8 10-10 18-7'/%3E%3C/g%3E%3Cg fill='%23f4c6d4'%3E%3Cpath d='M140 30c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z'/%3E%3Ccircle cx='50' cy='140' r='3'/%3E%3Ccircle cx='95' cy='80' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.street-band {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  margin-top: calc(var(--space-7) * -1);
+  pointer-events: none;
+}
+
+.street-art {
+  width: min(100%, var(--page-max));
+  height: auto;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.group-head .group-title {
+  margin-bottom: 0;
+}
+
+.group-art {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.page-head-art {
+  align-items: center;
+}
+
+.page-head-text {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.page-head-figure img {
+  width: min(100%, 420px);
+  height: auto;
+}
+
+.not-found-art {
+  width: min(70vw, 340px);
+  height: auto;
+}
+
+.post-card .post-cover {
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) var(--space-2);
+}
+
+.project-figure {
+  grid-column: 2;
+  aspect-ratio: 16 / 10;
+  border: var(--rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--sticker-small);
+}
+
+.project-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 760px) {
+  .group-art {
+    width: 150px;
+  }
+  .page-head-art {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .project-item.has-image {
+    grid-template-columns: 44px 1fr 360px;
+    align-items: start;
+  }
+  .project-item.has-image .project-figure {
+    grid-column: 3;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Admin (Vietnamese only, /admin). Same poster language as the site,
  * tuned for density: ink rail, paper canvas, hairline table rows.

@@ -42,6 +42,13 @@ export async function BlogIndex({ locale, posts, categories, activeCategory }: B
             <div className="grid-auto">
               {posts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.slug}`} className="post-card">
+                  {post.coverUrl ? (
+                    <div className="post-cover">
+                      {/* Covers come from admin (uploads or bundled art) with unknown sizes; the 16:9 box fixes layout. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={post.coverUrl} alt="" loading="lazy" decoding="async" width={1200} height={675} />
+                    </div>
+                  ) : null}
                   <p className="eyebrow">{post.category ? pick(locale, post.category.nameVi, post.category.nameEn) : t("title")}</p>
                   <h2 className="post-card-title">{pick(locale, post.titleVi, post.titleEn)}</h2>
                   <p className="muted">{pick(locale, post.excerptVi, post.excerptEn)}</p>

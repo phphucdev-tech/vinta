@@ -21,11 +21,14 @@ export interface SeedPost {
   bodyEn: string;
   /** Days before the seed run, so posts keep a stable order. */
   ageDays: number;
+  /** Generated sticker art in public/illustrations. */
+  coverUrl: string;
 }
 
 export const SEED_POSTS: SeedPost[] = [
   {
     slug: "5-viec-shop-nho-nen-tu-dong-truoc",
+    coverUrl: "/illustrations/blog-automation.webp",
     categorySlug: "tu-dong-hoa",
     titleVi: "5 việc một shop nhỏ nên tự động hóa trước tiên",
     titleEn: "5 jobs a small shop should automate first",
@@ -97,6 +100,7 @@ To find out where your shop should start, [leave your number](/en/contact) and V
   },
   {
     slug: "gia-mat-bang-va-coc-30",
+    coverUrl: "/illustrations/blog-pricing.webp",
     categorySlug: "lam-viec-voi-vinta",
     titleVi: "Giá mặt bằng, giá chốt và khoản cọc 30%: VINTA tính tiền thế nào",
     titleEn: "Starting price, final price and the 30% deposit: how VINTA charges",
@@ -156,6 +160,7 @@ Once you accept the final price, VINTA updates your order. Open [order tracking]
   },
   {
     slug: "chon-ten-mien-vn-hay-com",
+    coverUrl: "/illustrations/blog-domain.webp",
     categorySlug: "website",
     titleVi: "Chọn tên miền .vn, .com.vn hay .com cho shop?",
     titleEn: "Should your shop use .vn, .com.vn or .com?",

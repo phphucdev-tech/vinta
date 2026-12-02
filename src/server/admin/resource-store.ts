@@ -6,8 +6,8 @@ import type { FieldSpec, FormValue, ResourceSpec, RowValues } from "./resources"
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-/** Uploaded files live under /uploads; external images must be https. */
-const IMAGE_URL_PATTERN = /^(\/uploads\/[a-z0-9-]+\.[a-z0-9]+|https:\/\/\S+)$/i;
+/** Uploaded files live under /uploads, bundled art under /illustrations; external images must be https. */
+const IMAGE_URL_PATTERN = /^(\/(uploads|illustrations)\/[a-z0-9-]+\.[a-z0-9]+|https:\/\/\S+)$/i;
 const VN_DAY_OFFSET = "T09:00:00+07:00";
 
 export type FieldErrors = Record<string, string>;

@@ -11,11 +11,14 @@ export interface SeedProject {
   resultVi: string;
   resultEn: string;
   tags: string;
+  /** Generated sticker art in public/illustrations. */
+  imageUrl: string;
 }
 
 export const SEED_PROJECTS: SeedProject[] = [
   {
     slug: "vinta-store",
+    imageUrl: "/illustrations/project-store.webp",
     titleVi: "VINTA.STORE: website bán dịch vụ có cọc online",
     titleEn: "VINTA.STORE: a service shop with online deposits",
     clientVi: "VINTA (dự án nội bộ)",
@@ -30,6 +33,7 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "demo-bakery-chatbot",
+    imageUrl: "/illustrations/project-bakery.webp",
     titleVi: "Bản trình diễn: chatbot tiệm bánh trên Zalo OA",
     titleEn: "Demo build: bakery chatbot on Zalo OA",
     clientVi: "Bản trình diễn",
@@ -44,6 +48,7 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "demo-salon-booking",
+    imageUrl: "/illustrations/project-salon.webp",
     titleVi: "Bản trình diễn: nhắc lịch hẹn cho tiệm tóc",
     titleEn: "Demo build: appointment reminders for a hair salon",
     clientVi: "Bản trình diễn",

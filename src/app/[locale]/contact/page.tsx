@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import { listActiveServices } from "@/server/catalog";
 import { getSetting } from "@/server/settings";
 import { PageHead } from "@/components/content/PageHead";
+import { Illustration } from "@/components/brand/Illustration";
 import { LeadForm } from "@/components/forms/LeadForm";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
@@ -29,7 +30,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
 
   return (
     <>
-      <PageHead title={t("title")} lede={t("lede")} />
+      <PageHead title={t("title")} lede={t("lede")} art={<Illustration name="contact-scene" isPriority sizes="(min-width: 960px) 420px, 80vw" />} />
       <section className="section">
         <div className="wrap split-wide">
           <div className="panel stack-lg">

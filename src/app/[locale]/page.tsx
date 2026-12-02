@@ -7,6 +7,7 @@ import { listActiveServicesWithOptions } from "@/server/catalog";
 import { listActiveFaqs } from "@/server/content";
 import { ChatPhone, SheetPhone } from "@/components/home/PhoneMockups";
 import { Mascot } from "@/components/brand/Mascot";
+import { Illustration } from "@/components/brand/Illustration";
 import { Cloud, PROBLEM_ICONS, Sparkle } from "@/components/brand/Decor";
 import { MenuBoard } from "@/components/services/MenuBoard";
 import { FaqList } from "@/components/content/FaqList";
@@ -85,6 +86,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </div>
       </section>
+
+      <div className="street-band" aria-hidden="true">
+        <Illustration name="hero-scene" sizes="(min-width: 1200px) 1160px, 100vw" className="street-art" />
+      </div>
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
