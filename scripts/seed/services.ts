@@ -1,5 +1,7 @@
 /**
- * Service catalogue seed. Every price comes from research/bang-gia-nen-vinta.md (market × 1.10, accessed 02/12/2026).
+ * Service catalogue seed. Prices come from research/bang-gia-nen-vinta.md (market × 1.10, accessed 02/12/2026).
+ * Work VINTA does itself is priced at the student (HSSV) level: half of that figure, decided 02/12/2026.
+ * Pass-through costs (domain, VPS, SSL, hosting, chatbot platform fee) stay at provider price.
  * basePrice null = "Báo giá sau khảo sát": fewer than two public sources were found, so no number is invented.
  * unitPrice 0 on a quantity/addon option means that extra is also quoted after the survey.
  */
@@ -77,9 +79,9 @@ Every package works well on phones, ships with SSL and comes with training so yo
         labelVi: "Gói website",
         labelEn: "Package",
         choices: [
-          { key: "landing", labelVi: "Landing page 1 trang", labelEn: "One-page landing page", priceDelta: 3_080_000 },
-          { key: "company", labelVi: "Website giới thiệu (~5 trang)", labelEn: "Company website (~5 pages)", priceDelta: 5_490_000 },
-          { key: "shop", labelVi: "Website bán hàng", labelEn: "Online shop", priceDelta: 8_800_000 },
+          { key: "landing", labelVi: "Landing page 1 trang", labelEn: "One-page landing page", priceDelta: 1_540_000 },
+          { key: "company", labelVi: "Website giới thiệu (~5 trang)", labelEn: "Company website (~5 pages)", priceDelta: 2_745_000 },
+          { key: "shop", labelVi: "Website bán hàng", labelEn: "Online shop", priceDelta: 4_400_000 },
         ],
       },
       {
@@ -164,7 +166,7 @@ Bạn sở hữu mã nguồn và dữ liệu. VINTA bàn giao kèm tài liệu v
     bodyEn: `The starting price covers one business flow with its data and basic roles. Extra flows, reports or integrations with other software are priced in the final quote after the survey.
 
 You own the source code and data. VINTA hands over documentation and 1-on-1 training.`,
-    basePrice: 27_500_000,
+    basePrice: 13_750_000,
     unitVi: "dự án",
     unitEn: "project",
     deliveryVi: "4–8 tuần",
@@ -419,7 +421,7 @@ Cọc 30%, phần còn lại sau khi VINTA khảo sát website và báo giá ch�
     bodyEn: `For after the 12-month warranty ends, or for sites VINTA did not build. Covers security updates, backups, regular checks and small content edits.
 
 30% deposit; the rest after VINTA reviews the site and sends the final quote.`,
-    basePrice: 9_240_000,
+    basePrice: 4_620_000,
     unitVi: "năm",
     unitEn: "year",
     deliveryVi: "Bắt đầu trong 3 ngày làm việc",

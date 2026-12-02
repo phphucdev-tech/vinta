@@ -84,7 +84,12 @@
     "faqAll": "See all questions",
     "ctaTitle": "Not sure which one you need?",
     "ctaBody": "Tell VINTA where your shop loses time. Within one working day VINTA calls back with a proposal and a concrete price.",
-    "ctaButton": "Leave your number"
+    "ctaButton": "Leave your number",
+    "stickers": [
+      "Chatbot replied at 23:04",
+      "+1 order in Sheets",
+      "30% deposit via VietQR"
+    ]
   },
   "chatDemo": {
     "shop": "Mây Bakery",
@@ -138,7 +143,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "lede": "Starting prices follow public market prices plus 10%, updated December 2026. They are the floor for the standard scope; the final price comes after a survey.",
+    "lede": "Student-level pricing: work VINTA does itself costs half of the public market reference (plus 10%), updated December 2026. Domains, VPS, SSL and hosting stay at provider price. These are floors for the standard scope; the final price comes after a survey.",
     "colService": "Service",
     "colUnit": "Unit",
     "colPrice": "Starting price",
