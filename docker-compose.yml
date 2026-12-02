@@ -1,0 +1,53 @@
+# Production stack for one small VPS: the app plus Caddy for HTTPS.
+# Usage (on the server, in /opt/vinta): docker compose pull && docker compose up -d
+name: vinta
+
+services:
+  app:
+    image: ${VINTA_IMAGE:-ghcr.io/phphucdev-tech/vinta-web:latest}
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Paths inside the container; the host folder ./data is the only state to back up.
+      DATABASE_PATH: /app/data/vinta.db
+      UPLOAD_DIR: /app/data/uploads
+      BACKUP_DIR: /app/data/backups
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "3000"
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env, e.g. vinta.store}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

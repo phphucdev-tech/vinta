@@ -1,0 +1,24 @@
+# Never send secrets, runtime data or local builds to the Docker daemon.
+.env
+.env.*
+!.env.example
+data/
+backups/
+.next/
+node_modules/
+dist-scripts/
+test-results/
+playwright-report/
+.vitest/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Not needed to build the app
+.git/
+.github/
+brand/
+research/
+docs/
+*.md
+!README.md
