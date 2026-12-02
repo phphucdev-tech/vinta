@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { listActiveServicesWithOptions } from "@/server/catalog";
 import { listActiveFaqs } from "@/server/content";
-import { ChatPhone, SheetPhone } from "@/components/home/PhoneMockups";
+import { ChatPhone } from "@/components/home/PhoneMockups";
 import { Mascot } from "@/components/brand/Mascot";
 import { Illustration } from "@/components/brand/Illustration";
 import { Cloud, PROBLEM_ICONS, Sparkle } from "@/components/brand/Decor";
@@ -46,7 +46,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero-scene" aria-labelledby="hero-title">
+        <Illustration name="hero-bg" className="hero-bg" sizes="100vw" isPriority />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t("eyebrow")}</p>
@@ -69,12 +70,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </ul>
           </div>
           <div className="hero-stage">
-            <Cloud className="hero-cloud hero-cloud-a" />
-            <Cloud className="hero-cloud hero-cloud-b" />
             <Sparkle className="hero-sparkle hero-sparkle-a" />
             <Sparkle className="hero-sparkle hero-sparkle-b" tone="ink" />
             <ChatPhone />
-            <SheetPhone />
             <ul className="hero-stickers" aria-hidden="true">
               {stickers.map((sticker, index) => (
                 <li key={sticker} className={`sticker sticker-${index + 1}`}>
@@ -82,14 +80,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 </li>
               ))}
             </ul>
-            <Mascot className="hero-mascot" />
+            <Mascot className="hero-mascot" isPriority />
           </div>
         </div>
       </section>
-
-      <div className="street-band" aria-hidden="true">
-        <Illustration name="hero-scene" sizes="(min-width: 1200px) 1160px, 100vw" className="street-art" />
-      </div>
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
@@ -99,7 +93,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </div>
 
-      <section className="section block-ink" aria-labelledby="problems-title">
+      <section className="section block-ink scene-night" aria-labelledby="problems-title">
+        <Illustration name="bg-night" className="scene-bg" sizes="100vw" />
         <div className="wrap split">
           <div className="section-head">
             <p className="eyebrow">{t("problemsEyebrow")}</p>
@@ -181,7 +176,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       ) : null}
 
-      <section className="section block-ink" aria-labelledby="cta-title">
+      <section className="section block-blush cta-scene" aria-labelledby="cta-title">
         <div className="wrap">
           <div className="cta-band" data-reveal>
             <Mascot className="cta-mascot" />
