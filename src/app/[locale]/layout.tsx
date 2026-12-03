@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { CloudIntro } from "@/components/motion/CloudIntro";
+import { VinTai } from "@/components/vintai/VinTai";
 import "../globals.css";
 
 // Pages read SQLite synchronously on every request; admin edits must show up immediately.
@@ -59,6 +60,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <main id="main">{children}</main>
           <SiteFooter locale={locale} contact={contact} />
           <RevealOnScroll />
+          <VinTai zaloUrl={contact.zalo} />
         </NextIntlClientProvider>
       </body>
     </html>

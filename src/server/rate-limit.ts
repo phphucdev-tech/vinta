@@ -16,6 +16,7 @@ export const RATE_LIMITS = {
   register: { limit: 5, windowMs: 60 * 60_000 },
   passwordReset: { limit: 3, windowMs: 30 * 60_000 },
   payment: { limit: 10, windowMs: 10 * 60_000 },
+  vintai: { limit: 20, windowMs: 10 * 60_000 },
 } as const satisfies Record<string, RateLimitRule>;
 
 /**
