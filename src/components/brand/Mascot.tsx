@@ -2,8 +2,8 @@ import type { MascotPose } from "@/lib/illustrations";
 import { Illustration } from "./Illustration";
 
 /**
- * "Mã", VINTA's hippo ("Hà Mã viết mã"). Hand-drawn renders (local FLUX.2 klein from the brand
- * sketch, cut out with BiRefNet) so the character matches the illustrated scenes. Decorative;
+ * "Mã", VINTA's hippo ("Hà Mã viết mã"). Designer-vinyl 3D renders in denim overalls (local FLUX.2 klein,
+ * every pose edited from one reference so the character stays identical; cut out with BiRefNet). Decorative;
  * the float/wiggle motion lives in globals.css (.mascot-art) and stops under reduced motion.
  */
 interface MascotProps {
