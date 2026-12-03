@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const MAX_BODY_CHARS = 16_000;
+const VINTAI_GLOBAL_BUCKET = "vintai:global";
 
 function fail(status: number, error: string): NextResponse {
   return NextResponse.json({ error }, { status, headers: NO_STORE });
@@ -52,6 +53,9 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const parsed = vintaiRequestSchema.safeParse(await readJsonBody(request));
   if (!parsed.success) return fail(400, "invalid_request");
+
+  // Counted only for valid requests, so junk traffic cannot burn the shared daily budget on its own.
+  if (!consumeRateLimit(VINTAI_GLOBAL_BUCKET, RATE_LIMITS.vintaiGlobal)) return fail(503, "unavailable");
 
   const { locale, messages } = parsed.data;
   try {
