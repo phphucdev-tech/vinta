@@ -74,6 +74,8 @@ sudo chcon -Rt container_file_t /opt/vinta/data /opt/vinta/Caddyfile
 | `SMTP_*`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | máy chủ gửi mail |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | thông báo đơn mới, tiền về |
 | `CRON_SECRET` | `openssl rand -hex 24` |
+| `GROQ_API_KEY` | trợ lý VinTAI, tạo ở console.groq.com/keys (gói free). Thiếu key thì widget vẫn chạy và chuyển khách sang Zalo |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN` | không bắt buộc: Cloudflare Workers AI dự phòng khi Groq hết lượt |
 
 `DATABASE_PATH`, `UPLOAD_DIR` không cần sửa: compose đã đặt đúng đường dẫn trong container.
 

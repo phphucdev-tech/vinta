@@ -38,6 +38,12 @@ const envSchema = z.object({
   CRON_SECRET: optionalText,
   /** 0 disables the in-process reconcile loop (use the cron endpoint instead). */
   RECONCILE_INTERVAL_SECONDS: z.coerce.number().int().min(0).default(300),
+  /** VinTAI: Groq first (OpenAI-compatible, free tier), Cloudflare Workers AI when Groq is out of quota. */
+  GROQ_API_KEY: optionalText,
+  GROQ_MODEL: z.string().default("openai/gpt-oss-120b"),
+  CF_ACCOUNT_ID: optionalText,
+  CF_API_TOKEN: optionalText,
+  CF_AI_MODEL: z.string().default("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

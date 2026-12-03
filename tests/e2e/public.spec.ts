@@ -34,6 +34,20 @@ test.describe("public site", () => {
     expect(response?.status()).toBe(404);
   });
 
+  test("VinTAI opens, answers suggestions and offers Zalo when no AI provider is configured", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Hỏi VinTAI" }).click();
+    const panel = page.getByRole("dialog", { name: "VinTAI" });
+    await expect(panel).toBeVisible();
+    await panel.getByRole("button", { name: "Làm website bán hàng giá bao nhiêu?" }).click();
+    await expect(panel.getByText("Làm website bán hàng giá bao nhiêu?").last()).toBeVisible();
+    // The e2e server runs without GROQ/Cloudflare keys, so the route answers 503 and the widget falls back.
+    await expect(panel.getByText(/VinTAI đang bận/)).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Nhắn Zalo cho VINTA" })).toHaveAttribute("href", /zalo\.me/);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+  });
+
   test("admin redirects anonymous visitors to login", async ({ page }) => {
     await page.goto("/admin");
     await expect(page).toHaveURL(/\/login\?next=%2Fadmin|\/login\?next=\/admin/);
