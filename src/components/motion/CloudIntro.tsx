@@ -1,24 +1,24 @@
-import { LogoMark } from "@/components/brand/Logo";
-
 const SEEN_KEY = "vinta-intro-seen";
 
 /**
- * Opening curtain: two puffy cloud banks cover the page, then drift apart to reveal it.
- * Pure CSS animation rendered on the server, so it plays from the first paint without waiting for
- * hydration. A tiny inline script skips it after the first view in a browser session; reduced-motion
- * users never see it (CSS). pointer-events: none keeps the page usable underneath the whole time.
+ * Opening curtain, timed frame by frame:
+ * the page fades up from black under a milky fog, then soft cloud banks drift out to the left, right
+ * and bottom and dissolve (~1.4s). Pure CSS rendered on the server, so it plays from the first paint.
+ * A tiny inline script skips it after the first view in a browser session; reduced-motion users never
+ * see it (CSS). pointer-events: none keeps the page usable underneath the whole time.
  */
 const SKIP_SCRIPT = `try{if(sessionStorage.getItem("${SEEN_KEY}")){document.documentElement.classList.add("intro-seen")}else{sessionStorage.setItem("${SEEN_KEY}","1")}}catch(e){}`;
 
-/** Hand-drawn cloud wall (local FLUX.2 klein, cut along its bumpy edge); the right bank mirrors it. */
-const WALL = { src: "/illustrations/scene/cloud-wall-832.webp", width: 832, height: 1472 };
+/** Soft cloud art (local FLUX.2 klein, cloud luminance turned into alpha). Decorative, fixed size. */
+const FOG_SIDE = { src: "/illustrations/scene/fog-bank.webp", width: 384, height: 672 };
+const FOG_BOTTOM = { src: "/illustrations/scene/fog-bottom.webp", width: 672, height: 320 };
 
-function Bank({ side }: { side: "left" | "right" }) {
+function Bank({ side }: { side: "left" | "right" | "bottom" }) {
+  const art = side === "bottom" ? FOG_BOTTOM : FOG_SIDE;
   return (
-    <div className={`cloud-bank cloud-bank-${side}`}>
-      {/* Above-the-fold decorative art with fixed intrinsic size. */}
+    <div className={`fog-bank fog-bank-${side}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={WALL.src} width={WALL.width} height={WALL.height} alt="" className="bank-wall" fetchPriority="high" />
+      <img src={art.src} width={art.width} height={art.height} alt="" className="fog-art" fetchPriority="high" />
     </div>
   );
 }
@@ -28,11 +28,11 @@ export function CloudIntro() {
     <>
       <script dangerouslySetInnerHTML={{ __html: SKIP_SCRIPT }} />
       <div className="cloud-intro" aria-hidden="true">
+        <div className="fog-veil" />
         <Bank side="left" />
         <Bank side="right" />
-        <div className="cloud-intro-mark">
-          <LogoMark />
-        </div>
+        <Bank side="bottom" />
+        <div className="fog-black" />
       </div>
     </>
   );
