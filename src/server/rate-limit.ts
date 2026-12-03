@@ -17,6 +17,8 @@ export const RATE_LIMITS = {
   passwordReset: { limit: 3, windowMs: 30 * 60_000 },
   payment: { limit: 10, windowMs: 10 * 60_000 },
   vintai: { limit: 20, windowMs: 10 * 60_000 },
+  /** Site-wide daily ceiling: ~3 Groq free-tier models x 200K tokens/day at ~1.9K tokens per question. */
+  vintaiGlobal: { limit: 300, windowMs: 24 * 60 * 60_000 },
 } as const satisfies Record<string, RateLimitRule>;
 
 /**
