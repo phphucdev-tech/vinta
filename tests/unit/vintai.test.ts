@@ -56,6 +56,27 @@ describe("vintaiRequestSchema", () => {
 });
 
 describe("askVintai", () => {
+  it("tries the next Groq model when the first one is rate limited", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("{}", { status: 429 }))
+      .mockResolvedValueOnce(completion('{"reply":"Từ model thứ hai","action":"none"}'));
+    const env = envWith({ GROQ_API_KEY: "gsk_test", GROQ_MODELS: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"] });
+    const answer = await askVintai("prompt", USER_MESSAGES, { env, fetchImpl });
+    expect(answer.reply).toBe("Từ model thứ hai");
+    const secondBody = JSON.parse((fetchImpl.mock.calls[1] as [string, RequestInit])[1].body as string);
+    expect(secondBody).toMatchObject({ model: "qwen/qwen3.8-27b", reasoning_effort: "none" });
+  });
+
+  it("sends only the recent turns to the model", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(completion('{"reply":"Ok","action":"none"}'));
+    const history = Array.from({ length: 11 }, (_, index) => ({ role: index % 2 === 0 ? ("user" as const) : ("assistant" as const), content: `tin ${index}` }));
+    await askVintai("prompt", history, { env: envWith({ GROQ_API_KEY: "gsk_test", GROQ_MODELS: ["openai/gpt-oss-120b"] }), fetchImpl });
+    const sent = JSON.parse((fetchImpl.mock.calls[0] as [string, RequestInit])[1].body as string).messages;
+    expect(sent).toHaveLength(7);
+    expect(sent.at(-1).content).toBe("tin 10");
+  });
+
   it("answers from Groq when it responds", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(completion('{"reply":"Chào","action":"none"}'));
     const answer = await askVintai("prompt", USER_MESSAGES, { env: envWith({ GROQ_API_KEY: "gsk_test" }), fetchImpl });
@@ -70,7 +91,7 @@ describe("askVintai", () => {
       .fn()
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
       .mockResolvedValueOnce(completion('{"reply":"Từ Cloudflare","action":"handoff_zalo"}'));
-    const env = envWith({ GROQ_API_KEY: "gsk_test", CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "cf_test" });
+    const env = envWith({ GROQ_API_KEY: "gsk_test", GROQ_MODELS: ["openai/gpt-oss-120b"], CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "cf_test" });
     const answer = await askVintai("prompt", USER_MESSAGES, { env, fetchImpl });
     expect(answer.provider).toBe("cloudflare");
     expect(answer.action).toBe("handoff_zalo");
@@ -79,7 +100,7 @@ describe("askVintai", () => {
 
   it("falls back when a provider throws", async () => {
     const fetchImpl = vi.fn().mockRejectedValueOnce(new Error("timeout")).mockResolvedValueOnce(completion("Câu trả lời thường"));
-    const env = envWith({ GROQ_API_KEY: "gsk_test", CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "cf_test" });
+    const env = envWith({ GROQ_API_KEY: "gsk_test", GROQ_MODELS: ["openai/gpt-oss-120b"], CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "cf_test" });
     await expect(askVintai("prompt", USER_MESSAGES, { env, fetchImpl })).resolves.toMatchObject({ provider: "cloudflare" });
   });
 
@@ -98,7 +119,7 @@ describe("buildSystemPrompt", () => {
       { name: "Chatbot AI đa kênh", summary: "Trả lời tin nhắn", fromPrice: null, unit: "dự án", delivery: "" },
     ],
     faqs: [{ question: "Có bảo hành không?", answer: "Có, 12 tháng." }],
-    steps: [{ title: "Tiếp nhận", body: "Bạn nhắn Zalo." }],
+    steps: [{ title: "Tiếp nhận" }],
     pricingNote: "Giá mức sinh viên.",
     depositPercent: 30,
     hours: "Thứ 2 – Thứ 7",
@@ -106,13 +127,14 @@ describe("buildSystemPrompt", () => {
 
   it("lists real prices and marks unpriced services as quoted after survey", () => {
     const prompt = buildSystemPrompt(knowledge);
-    expect(prompt).toContain("từ 13.750.000đ / dự án");
-    expect(prompt).toContain("Chatbot AI đa kênh: Trả lời tin nhắn (báo giá sau khảo sát)");
-    expect(prompt).toContain("cọc 30%");
+    expect(prompt).toContain("from 13.750.000đ / dự án");
+    expect(prompt).toContain("Chatbot AI đa kênh: Trả lời tin nhắn (quote after survey)");
+    expect(prompt).toContain("deposit 30%");
   });
 
   it("asks for JSON with the three allowed actions and answers in the page language", () => {
     expect(buildSystemPrompt(knowledge)).toContain('"action": "none" | "collect_phone" | "handoff_zalo"');
-    expect(buildSystemPrompt({ ...knowledge, locale: "en" })).toContain("Trả lời bằng English");
+    expect(buildSystemPrompt(knowledge)).toContain("Reply in Vietnamese");
+    expect(buildSystemPrompt({ ...knowledge, locale: "en" })).toContain("Reply in English");
   });
 });
