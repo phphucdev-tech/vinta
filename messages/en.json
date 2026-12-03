@@ -456,5 +456,34 @@
     "pay": "Simulate successful payment",
     "cancel": "Simulate cancel",
     "notFound": "No such payment link."
+  },
+  "vintai": {
+    "launcher": "Ask VinTAI",
+    "title": "VinTAI",
+    "subtitle": "VINTA's assistant · answers right away",
+    "close": "Close chat",
+    "greeting": "Hi, I'm VinTAI. Ask me about VINTA's services, starting prices or how a project runs.",
+    "suggestions": [
+      "How much is an online store website?",
+      "A chatbot that answers Messenger for my shop",
+      "How do I pay if I order?"
+    ],
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "typing": "VinTAI is typing",
+    "disclaimer": "VinTAI can be wrong. A VINTA person confirms the final price after a short survey.",
+    "errorRateLimited": "That was quick. Wait a few minutes and ask again, or message us on Zalo.",
+    "errorUnavailable": "VinTAI is busy. Message us on Zalo and a VINTA person answers during working hours.",
+    "errorGeneric": "Couldn't send your question. Check your connection and try again, or use Zalo.",
+    "zalo": "Message VINTA on Zalo",
+    "leadTitle": "Leave your number, VINTA calls you back",
+    "leadName": "Your name",
+    "leadPhone": "Phone number",
+    "leadSubmit": "Send my number",
+    "leadSending": "Sending…",
+    "leadSuccess": "Got it. During working hours a VINTA person calls back within 4 hours.",
+    "leadTopic": "VinTAI",
+    "leadMessagePrefix": "Visitor asked VinTAI:",
+    "reset": "Start over"
   }
 }

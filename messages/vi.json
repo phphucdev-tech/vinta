@@ -456,5 +456,34 @@
     "pay": "Giả lập thanh toán thành công",
     "cancel": "Giả lập huỷ",
     "notFound": "Không có link thanh toán này."
+  },
+  "vintai": {
+    "launcher": "Hỏi VinTAI",
+    "title": "VinTAI",
+    "subtitle": "Trợ lý của VINTA · trả lời ngay",
+    "close": "Đóng khung chat",
+    "greeting": "Chào bạn, mình là VinTAI. Hỏi mình về dịch vụ, giá khởi điểm hay quy trình làm việc của VINTA nhé.",
+    "suggestions": [
+      "Làm website bán hàng giá bao nhiêu?",
+      "Chatbot trả lời Messenger cho shop",
+      "Đặt làm thì trả tiền thế nào?"
+    ],
+    "placeholder": "Nhập câu hỏi…",
+    "send": "Gửi",
+    "typing": "VinTAI đang trả lời",
+    "disclaimer": "VinTAI có thể nhầm. Giá chốt do người của VINTA báo sau khảo sát.",
+    "errorRateLimited": "Bạn hỏi hơi nhanh, đợi vài phút rồi hỏi tiếp nhé. Gấp thì nhắn Zalo.",
+    "errorUnavailable": "VinTAI đang bận. Bạn nhắn Zalo, người của VINTA trả lời ngay trong giờ làm việc.",
+    "errorGeneric": "Không gửi được câu hỏi. Kiểm tra mạng rồi thử lại, hoặc nhắn Zalo.",
+    "zalo": "Nhắn Zalo cho VINTA",
+    "leadTitle": "Để lại số, VINTA gọi lại tư vấn",
+    "leadName": "Tên của bạn",
+    "leadPhone": "Số điện thoại",
+    "leadSubmit": "Gửi số điện thoại",
+    "leadSending": "Đang gửi…",
+    "leadSuccess": "Đã nhận. Trong giờ làm việc, người của VINTA gọi lại trong vòng 4 tiếng.",
+    "leadTopic": "VinTAI",
+    "leadMessagePrefix": "Khách hỏi VinTAI:",
+    "reset": "Hỏi lại từ đầu"
   }
 }

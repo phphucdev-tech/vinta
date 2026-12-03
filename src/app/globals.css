@@ -2891,6 +2891,386 @@ svg {
   }
 }
 
+/* VinTAI: Mã peeks from the bottom corner; the panel is a sticker card in the site's poster language.
+ * Mobile first: the panel is a bottom sheet, from 640px a fixed card above the launcher. */
+.vintai {
+  --vintai-gap: max(14px, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--vintai-gap);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.vintai > * {
+  pointer-events: auto;
+}
+
+.vintai-launcher {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border: var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--c-white);
+  box-shadow: var(--sticker);
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.vintai-launcher:hover {
+  transform: translate(-2px, -2px);
+}
+
+.vintai-launcher:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sticker-small);
+}
+
+.vintai-launcher:focus-visible,
+.vintai-chip:focus-visible,
+.vintai-send:focus-visible,
+.vintai-close:focus-visible,
+.vintai-reset:focus-visible {
+  outline: 3px solid var(--c-raspberry);
+  outline-offset: 2px;
+}
+
+.vintai-launcher-art {
+  width: 46px;
+  height: auto;
+  margin-top: -18px;
+  object-fit: contain;
+}
+
+.vintai-launcher-label {
+  padding: var(--space-3) 0;
+}
+
+.vintai[data-open="true"] .vintai-launcher-label {
+  display: none;
+}
+
+/* On phones the open panel is a full-width sheet; its close button replaces the launcher. */
+.vintai[data-open="true"] .vintai-launcher {
+  display: none;
+}
+
+.vintai-panel {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(78vh, 640px);
+  border-top: var(--rule);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--c-paper);
+  box-shadow: 0 -6px 0 var(--c-ink);
+  animation: vintai-rise 200ms var(--ease-out) both;
+}
+
+.vintai-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--rule);
+  background: var(--c-raspberry);
+  color: var(--c-white);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.vintai-head-art {
+  width: 34px;
+  height: auto;
+  margin-bottom: -10px;
+  align-self: flex-end;
+}
+
+.vintai-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.vintai-subtitle {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vintai-reset,
+.vintai-close {
+  border: 2px solid var(--c-white);
+  background: transparent;
+  color: var(--c-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.vintai-reset {
+  margin-left: auto;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.vintai-head > div {
+  min-width: 0;
+}
+
+.vintai-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.vintai-head > div + .vintai-close {
+  margin-left: auto;
+}
+
+.vintai-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-chat-bg);
+}
+
+.vintai-bubble {
+  max-width: 86%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.vintai-bubble-bot {
+  align-self: flex-start;
+  border: 2px solid var(--c-ink);
+  border-bottom-left-radius: 4px;
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.vintai-bubble-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--c-raspberry);
+  color: var(--c-white);
+}
+
+.vintai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.vintai-chip {
+  padding: 6px var(--space-3);
+  border: 2px dashed var(--c-ink);
+  border-radius: var(--radius-pill);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vintai-chip:hover {
+  border-style: solid;
+  background: var(--c-blush);
+}
+
+.vintai-typing {
+  display: inline-flex;
+  gap: 5px;
+  padding: var(--space-3);
+}
+
+.vintai-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-muted);
+  animation: vintai-dot 1s ease-in-out infinite both;
+}
+
+.vintai-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.vintai-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.vintai-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+}
+
+.vintai-note-bad {
+  border: 2px solid var(--c-bad);
+  background: var(--c-bad-bg);
+  color: var(--c-bad);
+}
+
+.vintai-note-ok {
+  border: 2px solid var(--c-ok);
+  background: var(--c-ok-bg);
+  color: var(--c-ok);
+}
+
+.vintai-lead {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--c-white);
+  box-shadow: var(--sticker-small);
+}
+
+.vintai-lead-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.vintai-lead .field {
+  margin: 0;
+}
+
+.vintai-lead-submit,
+.vintai-zalo {
+  justify-self: start;
+  min-height: 42px;
+}
+
+.vintai-zalo {
+  align-self: flex-start;
+}
+
+.vintai-composer {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border-top: var(--rule);
+  background: var(--c-white);
+}
+
+.vintai-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 16px;
+}
+
+.vintai-input:focus {
+  outline: none;
+  border-color: var(--c-raspberry);
+  box-shadow: var(--sticker-raspberry);
+}
+
+.vintai-send {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--c-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vintai-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vintai-disclaimer {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  background: var(--c-white);
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+@keyframes vintai-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes vintai-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 640px) {
+  .vintai[data-open="true"] .vintai-launcher {
+    display: flex;
+  }
+
+  .vintai-panel {
+    position: static;
+    width: 380px;
+    max-height: min(70vh, 600px);
+    border: var(--rule);
+    border-radius: var(--radius-card);
+    box-shadow: var(--sticker);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vintai-panel,
+  .vintai-typing span {
+    animation: none;
+  }
+
+  .vintai-launcher {
+    transition: none;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Admin (Vietnamese only, /admin). Same poster language as the site,
  * tuned for density: ink rail, paper canvas, hairline table rows.
