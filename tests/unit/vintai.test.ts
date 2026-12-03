@@ -129,7 +129,7 @@ describe("buildSystemPrompt", () => {
     const prompt = buildSystemPrompt(knowledge);
     expect(prompt).toContain("from 13.750.000đ / dự án");
     expect(prompt).toContain("Chatbot AI đa kênh: Trả lời tin nhắn (quote after survey)");
-    expect(prompt).toContain("deposit 30%");
+    expect(prompt).toContain("deposit (cọc) 30%");
   });
 
   it("asks for JSON with the three allowed actions and answers in the page language", () => {
