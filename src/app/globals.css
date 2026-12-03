@@ -2770,82 +2770,108 @@ svg {
   object-position: center bottom;
 }
 
-/* ---------- opening curtain: clouds part to reveal the page ---------- */
+/* ---------- opening curtain: fog parts to reveal the page (cloned from Katinat, .reanimate/cloud-intro) ---------- */
 .cloud-intro {
   position: fixed;
   inset: 0;
   z-index: 300;
-  pointer-events: none;
   overflow: hidden;
-  animation: intro-done 1ms linear 1.9s forwards;
+  pointer-events: none;
+  animation: intro-done 1ms linear 1.5s forwards;
 }
 
-.cloud-bank {
+/* Black first frame that lifts in 0.3s, like the app opening. */
+.fog-black {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: max(68vw, calc(50vw + 30vh));
-  display: flex;
-  justify-content: flex-end;
-  /* Plain white behind the outer part; the cloud art carries the bumpy inner edge. */
-  background: linear-gradient(90deg, var(--c-white) calc(100% - 40vh), transparent calc(100% - 40vh));
+  inset: 0;
+  background: var(--c-ink);
+  animation: intro-fade 0.3s ease-out forwards;
 }
 
-.cloud-bank-left {
+/* Milky wash over the whole page that thins out while the banks part. */
+.fog-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--c-white);
+  opacity: 0.35;
+  animation: intro-fade 0.5s ease-out 0.1s forwards;
+}
+
+.fog-bank {
+  position: absolute;
+  opacity: 0.92;
+}
+
+.fog-bank-left,
+.fog-bank-right {
+  top: 16%;
+  bottom: -6%;
+  width: max(72vw, 50vh);
+}
+
+.fog-bank-left {
   left: 0;
-  animation: intro-left 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.6s forwards;
+  animation: intro-fog-left 1.2s cubic-bezier(0.55, 0, 0.35, 1) 0.1s forwards;
 }
 
-.cloud-bank-right {
+.fog-bank-right {
   right: 0;
   transform: scaleX(-1);
-  animation: intro-right 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.6s forwards;
+  animation: intro-fog-right 1.2s cubic-bezier(0.55, 0, 0.35, 1) 0.1s forwards;
 }
 
-.bank-wall {
-  flex-shrink: 0;
-  width: auto;
+.fog-bank-bottom {
+  right: -5%;
+  bottom: -4%;
+  left: -5%;
+  height: 45%;
+  animation: intro-fog-down 1.25s cubic-bezier(0.55, 0, 0.35, 1) 0.15s forwards;
+}
+
+.fog-art {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
 
-.cloud-intro-mark {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 132px;
-  height: 132px;
-  border: var(--rule);
-  border-radius: 50%;
-  background: var(--c-cream);
-  box-shadow: 5px 5px 0 var(--c-raspberry);
-  transform: translate(-50%, -50%);
-  animation: intro-mark 0.45s ease-in 0.3s forwards;
+.fog-bank-bottom .fog-art {
+  object-position: center bottom;
 }
 
-.cloud-intro-mark svg {
-  width: 78px;
-  height: auto;
-}
-
-@keyframes intro-left {
-  to {
-    transform: translateX(-115%);
-  }
-}
-
-@keyframes intro-right {
-  to {
-    transform: scaleX(-1) translateX(-115%);
-  }
-}
-
-@keyframes intro-mark {
+@keyframes intro-fade {
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
+  }
+}
+
+@keyframes intro-fog-left {
+  from {
+    opacity: 0.92;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+}
+
+@keyframes intro-fog-right {
+  from {
+    opacity: 0.92;
+    transform: scaleX(-1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scaleX(-1) translateX(-60%);
+  }
+}
+
+@keyframes intro-fog-down {
+  to {
+    opacity: 0;
+    transform: translateY(45%);
   }
 }
 
