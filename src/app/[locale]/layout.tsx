@@ -9,6 +9,7 @@ import { getSetting } from "@/server/settings";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
+import { CloudIntro } from "@/components/motion/CloudIntro";
 import "../globals.css";
 
 // Pages read SQLite synchronously on every request; admin edits must show up immediately.
@@ -49,6 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={lexend.variable}>
       <body>
+        <CloudIntro />
         <NextIntlClientProvider>
           <a className="skip-link" href="#main">
             {t("skip")}
