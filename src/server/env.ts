@@ -48,6 +48,11 @@ const envSchema = z.object({
   CF_ACCOUNT_ID: optionalText,
   CF_API_TOKEN: optionalText,
   CF_AI_MODEL: z.string().default("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+  /**
+   * Which header carries the visitor IP for rate limits. "cloudflare": CF-Connecting-IP (Cloudflare Tunnel,
+   * the production setup). "proxy": last X-Forwarded-For hop (Caddy profile). See server/request-meta.ts.
+   */
+  CLIENT_IP_SOURCE: z.enum(["cloudflare", "proxy"]).default("cloudflare"),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
