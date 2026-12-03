@@ -40,7 +40,11 @@ const envSchema = z.object({
   RECONCILE_INTERVAL_SECONDS: z.coerce.number().int().min(0).default(300),
   /** VinTAI: Groq first (OpenAI-compatible, free tier), Cloudflare Workers AI when Groq is out of quota. */
   GROQ_API_KEY: optionalText,
-  GROQ_MODEL: z.string().default("openai/gpt-oss-120b"),
+  /** Comma-separated, tried in order. Groq's free limits are per model, so each extra model adds capacity. */
+  GROQ_MODELS: z
+    .string()
+    .default("qwen/qwen3.8-27b,openai/gpt-oss-20b,openai/gpt-oss-120b")
+    .transform((value) => value.split(",").map((model) => model.trim()).filter(Boolean)),
   CF_ACCOUNT_ID: optionalText,
   CF_API_TOKEN: optionalText,
   CF_AI_MODEL: z.string().default("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
