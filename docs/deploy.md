@@ -74,6 +74,7 @@ sudo chcon -Rt container_file_t /opt/vinta/data /opt/vinta/Caddyfile
 | `SMTP_*`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | máy chủ gửi mail |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | thông báo đơn mới, tiền về |
 | `CRON_SECRET` | `openssl rand -hex 24` |
+| `CLIENT_IP_SOURCE` | `cloudflare` khi chạy sau Cloudflare Tunnel (mặc định), `proxy` khi dùng profile Caddy. Sai giá trị thì giới hạn đăng nhập, form và chat bị vượt qua bằng header giả |
 
 `DATABASE_PATH`, `UPLOAD_DIR` không cần sửa: compose đã đặt đúng đường dẫn trong container.
 
