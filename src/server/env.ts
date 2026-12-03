@@ -38,6 +38,11 @@ const envSchema = z.object({
   CRON_SECRET: optionalText,
   /** 0 disables the in-process reconcile loop (use the cron endpoint instead). */
   RECONCILE_INTERVAL_SECONDS: z.coerce.number().int().min(0).default(300),
+  /**
+   * Which header carries the visitor IP for rate limits. "cloudflare": CF-Connecting-IP (Cloudflare Tunnel,
+   * the production setup). "proxy": last X-Forwarded-For hop (Caddy profile). See server/request-meta.ts.
+   */
+  CLIENT_IP_SOURCE: z.enum(["cloudflare", "proxy"]).default("cloudflare"),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
