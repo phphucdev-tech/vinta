@@ -2770,6 +2770,112 @@ svg {
   object-position: center bottom;
 }
 
+/* ---------- opening curtain: clouds part to reveal the page ---------- */
+.cloud-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+  animation: intro-done 0s linear 1.9s forwards;
+}
+
+.cloud-bank {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 54vw;
+  background: linear-gradient(180deg, var(--c-blush) 0%, var(--c-cream) 100%);
+  animation: 1.15s cubic-bezier(0.6, 0, 0.2, 1) 0.55s forwards;
+}
+
+.cloud-bank-left {
+  left: 0;
+  animation-name: intro-left;
+}
+
+.cloud-bank-right {
+  right: 0;
+  animation-name: intro-right;
+}
+
+.bank-cloud {
+  position: absolute;
+  width: max(300px, 34vw);
+}
+
+.cloud-bank-left .bank-cloud {
+  right: -14vw;
+}
+
+.cloud-bank-right .bank-cloud {
+  left: -14vw;
+  transform: scaleX(-1);
+}
+
+.bank-cloud-0 { top: -6%; }
+.bank-cloud-1 { top: 16%; }
+.bank-cloud-2 { top: 38%; }
+.bank-cloud-3 { top: 60%; }
+.bank-cloud-4 { top: 82%; }
+
+.cloud-bank-left .bank-cloud:nth-child(even) {
+  right: -8vw;
+}
+
+.cloud-bank-right .bank-cloud:nth-child(odd) {
+  left: -8vw;
+}
+
+.cloud-intro-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  transform: translate(-50%, -50%);
+  animation: intro-mark 0.45s ease-in 0.3s forwards;
+}
+
+.cloud-intro-mark svg {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes intro-left {
+  to {
+    transform: translateX(-115%);
+  }
+}
+
+@keyframes intro-right {
+  to {
+    transform: translateX(115%);
+  }
+}
+
+@keyframes intro-mark {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+}
+
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro-seen .cloud-intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-intro {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Admin (Vietnamese only, /admin). Same poster language as the site,
  * tuned for density: ink rail, paper canvas, hairline table rows.
