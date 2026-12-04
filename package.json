@@ -21,7 +21,7 @@
     "@payos/node": "^2.0.6",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.0.3",
     "next": "16.4.6",
     "next-auth": "^5.0.0-beta.32",
     "next-intl": "^4.16.2",
