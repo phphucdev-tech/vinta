@@ -51,3 +51,8 @@ next-env.d.ts
 /.vitest/
 /art-src/
 .reanimate/
+
+# Agent instruction files (generated locally, not part of the project)
+AGENTS.md
+CLAUDE.md
+.claude/
